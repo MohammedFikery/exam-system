@@ -4,12 +4,52 @@
   "license": "MIT",
   "scripts": {},
   "private": true,
-  "dependencies": {},
   "devDependencies": {
+    "@angular-devkit/core": "~22.2.0",
+    "@angular-devkit/schematics": "~22.2.0",
+    "@angular/build": "~22.2.0",
+    "@angular/cli": "~22.2.0",
+    "@angular/compiler-cli": "~22.2.0",
+    "@angular/language-service": "~22.2.0",
+    "@eslint/js": "^9.8.0",
+    "@nx/angular": "^24.0.6",
+    "@nx/eslint": "24.0.6",
+    "@nx/eslint-plugin": "24.0.6",
     "@nx/js": "24.0.6",
+    "@nx/web": "24.0.6",
     "@nx/workspace": "24.0.6",
+    "@schematics/angular": "~22.2.0",
+    "@swc/helpers": "~0.5.18",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@typescript-eslint/utils": "^8.58.0",
+    "angular-eslint": "^22.5.0",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsdom": "^27.1.0",
     "nx": "24.0.6",
-    "typescript": "~6.0.3"
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.58.0",
+    "vitest": "^4.0.8"
   },
-  "packageManager": "npm@11.20.0"
+  "packageManager": "npm@11.20.0",
+  "dependencies": {
+    "@angular/common": "~22.2.0",
+    "@angular/compiler": "~22.2.0",
+    "@angular/core": "~22.2.0",
+    "@angular/forms": "~22.2.0",
+    "@angular/platform-browser": "~22.2.0",
+    "@angular/router": "~22.2.0",
+    "@lucide/angular": "^1.77.0",
+    "rxjs": "~7.8.0"
+  },
+  "allowScripts": {
+    "nx@24.0.6": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "lmdb@3.5.6": true,
+    "msgpackr-extract@3.0.7": true
+  }
 }

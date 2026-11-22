@@ -1,0 +1,132 @@
+{
+  "name": "exam-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/exam-app/src",
+  "tags": [],
+  "generators": {
+    "@nx/angular:component": {
+      "skipTests": true,
+      "type": "component"
+    },
+    "@nx/angular:service": {
+      "skipTests": true,
+      "flat": false,
+      "type": "service"
+    },
+    "@nx/angular:directive": {
+      "skipTests": true,
+      "type": "directive"
+    },
+    "@nx/angular:pipe": {
+      "skipTests": true,
+      "typeSeparator": "."
+    },
+    "@nx/angular:guard": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:interceptor": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:resolver": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:class": {
+      "skipTests": true,
+      "type": "class"
+    },
+    "@nx/angular:interface": {
+      "type": "interface"
+    },
+    "@nx/angular:enum": {
+      "type": "enum"
+    }
+  },
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/exam-app",
+        "browser": "apps/exam-app/src/main.ts",
+        "tsConfig": "apps/exam-app/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/exam-app/public"
+          }
+        ],
+        "styles": [
+          "apps/exam-app/src/tailwind.css",
+          "apps/exam-app/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "exam-app:build:production"
+        },
+        "development": {
+          "buildTarget": "exam-app:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "watch": false
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"],
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "exam-app:build",
+        "staticFilePath": "dist/apps/exam-app/browser",
+        "spa": true
+      }
+    }
+  }
+}

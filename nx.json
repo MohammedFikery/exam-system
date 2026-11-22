@@ -8,8 +8,88 @@
       "sharedGlobals"
     ],
     "production": [
-      "default"
+      "default",
+      "!{projectRoot}/.eslintrc.json",
+      "!{projectRoot}/eslint.config.mjs"
     ],
     "sharedGlobals": []
+  },
+  "targetDefaults": {
+    "@angular/build:application": {
+      "cache": true,
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ]
+    },
+    "@angular/build:unit-test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production"
+      ]
+    }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    }
+  ],
+  "generators": {
+    "@nx/angular:application": {
+      "e2eTestRunner": "none",
+      "linter": "eslint",
+      "style": "scss",
+      "unitTestRunner": "vitest-angular"
+    },
+    "@nx/angular:component": {
+      "style": "css",
+      "skipTests": true,
+      "type": "component"
+    },
+    "@nx/angular:service": {
+      "skipTests": true,
+      "flat": false,
+      "type": "service"
+    },
+    "@nx/angular:directive": {
+      "skipTests": true,
+      "type": "directive"
+    },
+    "@nx/angular:pipe": {
+      "skipTests": true,
+      "typeSeparator": "."
+    },
+    "@nx/angular:guard": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:interceptor": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:resolver": {
+      "skipTests": true,
+      "flat": false,
+      "typeSeparator": "."
+    },
+    "@nx/angular:class": {
+      "skipTests": true,
+      "type": "class"
+    },
+    "@nx/angular:interface": {
+      "type": "interface"
+    },
+    "@nx/angular:enum": {
+      "type": "enum"
+    }
   }
 }

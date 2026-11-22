@@ -1,0 +1,7 @@
+{
+  "printWidth": 160,
+  "singleAttributePerLine": false,
+  "htmlWhitespaceSensitivity": "css",
+  "singleQuote": true,
+  "trailingComma": "all"
+}
