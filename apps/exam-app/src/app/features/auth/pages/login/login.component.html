@@ -71,14 +71,9 @@
         {{ errorMessage() }}
       </div>
     }
-
-    <!-- Submit -->
-    <button
-      type="submit"
-      class="bg-primary hover:bg-primary-hover mt-10 flex h-12 w-full cursor-pointer items-center justify-center font-medium text-white transition-colors"
-    >
-      Login
-    </button>
+    <div class="mt-10">
+      <app-loading-button type="submit" variant="primary" [loading]="isSubmitting()" loadingText="Signing in..."> Login </app-loading-button>
+    </div>
   </form>
 
   <!-- Registration link -->

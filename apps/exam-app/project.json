@@ -68,7 +68,8 @@
         "styles": [
           "apps/exam-app/src/tailwind.css",
           "apps/exam-app/src/styles.scss",
-          "node_modules/ngx-toastr/toastr.css"
+          "node_modules/ngx-toastr/toastr.css",
+          "node_modules/ngx-spinner/animations/ball-clip-rotate.css"
         ]
       },
       "configurations": {

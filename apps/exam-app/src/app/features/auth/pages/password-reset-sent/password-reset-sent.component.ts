@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { RouterLink } from '@angular/router';
+
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
 
 @Component({
@@ -9,9 +11,17 @@ import { IconComponent } from '../../../../shared/components/icon/icon.component
   styleUrl: './password-reset-sent.component.css',
 })
 export class PasswordResetSentComponent {
-  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
-  readonly email = (this.router.getCurrentNavigation()?.extras.state?.['email'] as string | undefined) ?? '';
+  readonly email = this.getEmail();
 
-  // The email will be supplied after a successful password reset request.
+  private getEmail(): string {
+    const state: unknown = this.location.getState();
+
+    if (state === null || typeof state !== 'object' || !('email' in state) || typeof state.email !== 'string') {
+      return '';
+    }
+
+    return state.email.trim();
+  }
 }

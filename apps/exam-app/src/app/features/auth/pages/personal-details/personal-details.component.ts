@@ -1,10 +1,20 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 
+import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
-import { RegistrationStateService } from '../../../../core/services/registration-state.service';
+
+function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
+  const value = control.value;
+
+  if (typeof value !== 'string' || !value.trim()) {
+    return { required: true };
+  }
+
+  return null;
+}
 
 @Component({
   selector: 'app-personal-details',
@@ -16,21 +26,25 @@ import { RegistrationStateService } from '../../../../core/services/registration
 export class PersonalDetailsComponent {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly registrationState = inject(RegistrationStateService);
+
   readonly email = this.registrationState.email.asReadonly();
+
   readonly form = this.fb.nonNullable.group({
-    firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
-    username: ['', Validators.required],
+    firstName: ['', [Validators.required, requiredTrimmed]],
+    lastName: ['', [Validators.required, requiredTrimmed]],
+    username: ['', [Validators.required, requiredTrimmed]],
     phone: [''],
   });
 
   constructor() {
-    const email = this.route.snapshot.queryParamMap.get('email')?.trim();
+    const email = this.registrationState.email();
 
-    if (email) {
-      this.registrationState.setEmail(email);
+    if (!email || !this.registrationState.isEmailVerified(email)) {
+      void this.router.navigate(['/auth/register'], {
+        replaceUrl: true,
+      });
+      return;
     }
 
     const savedDetails = this.registrationState.personalDetails();
@@ -41,15 +55,17 @@ export class PersonalDetailsComponent {
   }
 
   submit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    const email = this.registrationState.email();
+
+    if (!email || !this.registrationState.isEmailVerified(email)) {
+      void this.router.navigate(['/auth/register'], {
+        replaceUrl: true,
+      });
       return;
     }
 
-    const email = this.registrationState.email();
-
-    if (!email) {
-      void this.router.navigate(['/auth/register']);
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
 

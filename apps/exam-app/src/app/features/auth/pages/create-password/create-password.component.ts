@@ -4,11 +4,12 @@ import { AbstractControl, ValidationErrors, ReactiveFormsModule, FormBuilder, Va
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth.service';
-import { NotificationService } from '../../../../core/services/notification.service';
+import { AuthService } from '../../../../core/services/auth/auth.service';
+import { NotificationService } from '../../../../core/services/share/notification.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
-import { RegistrationStateService } from '../../../../core/services/registration-state.service';
+import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
+import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 
 function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -23,7 +24,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-create-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent],
   templateUrl: './create-password.component.html',
   styleUrl: './create-password.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

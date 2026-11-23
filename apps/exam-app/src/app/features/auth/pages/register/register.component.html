@@ -23,14 +23,12 @@
       }
     </div>
 
-    <button
-      type="submit"
-      class="border-primary text-text-primary hover:bg-primary/10 mt-8 flex w-full cursor-pointer items-center justify-center gap-3 border bg-primary/5 px-6 py-4 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-      [disabled]="isSubmitting()"
-    >
-      <span>{{ isSubmitting() ? 'Please wait...' : 'Next' }}</span>
-      <app-icon name="ArrowRight" [size]="20" />
-    </button>
+    <div class="mt-8">
+      <app-loading-button type="submit" variant="outline" [loading]="isSubmitting()" loadingText="Sending code...">
+        Next
+        <app-icon name="ArrowRight" [size]="20" />
+      </app-loading-button>
+    </div>
   </form>
 
   <p class="text-text-muted mt-10 text-center text-sm">

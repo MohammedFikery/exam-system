@@ -13,7 +13,8 @@ import {
   LucideCheck,
   LucideX,
   LucideMenu,
-} from "@lucide/angular";
+  LucideLoaderCircle,
+} from '@lucide/angular';
 
 export const APP_ICONS = {
   GraduationCap: LucideGraduationCap,
@@ -30,6 +31,7 @@ export const APP_ICONS = {
   Check: LucideCheck,
   X: LucideX,
   Menu: LucideMenu,
+  LoaderCircle: LucideLoaderCircle,
 } as const;
 
 export type AppIconName = keyof typeof APP_ICONS;

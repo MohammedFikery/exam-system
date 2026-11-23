@@ -17,6 +17,7 @@
           maxlength="1"
           [value]="digit"
           [attr.aria-label]="'Verification digit ' + (index + 1)"
+          [disabled]="isSubmitting() || isResending()"
           (input)="onInput($event, index)"
           (keydown)="onKeyDown($event, index)"
           (paste)="onPaste($event)"
@@ -33,16 +34,23 @@
 
     <p class="text-text-muted mt-6 text-center text-sm">
       Didn't receive the code?
-      <span class="font-medium">Resend will be available after API integration.</span>
+
+      <button
+        type="button"
+        (click)="resendCode()"
+        [disabled]="isResending() || isSubmitting()"
+        class="text-primary cursor-pointer font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {{ isResending() ? 'Sending...' : 'Resend OTP' }}
+      </button>
     </p>
 
-    <button
-      type="submit"
-      class="border-primary text-text-primary hover:bg-primary/10 mt-8 flex w-full cursor-pointer items-center justify-center gap-3 border bg-primary/5 px-6 py-4 font-semibold transition-colors"
-    >
-      Verify Code
-      <app-icon name="ArrowRight" [size]="20" />
-    </button>
+    <div class="mt-8">
+      <app-loading-button type="submit" variant="outline" [loading]="isSubmitting()" loadingText="Verifying...">
+        Verify Code
+        <app-icon name="ArrowRight" [size]="20" />
+      </app-loading-button>
+    </div>
   </form>
 
   <div class="mt-8 text-center">
