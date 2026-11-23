@@ -67,7 +67,8 @@
         ],
         "styles": [
           "apps/exam-app/src/tailwind.css",
-          "apps/exam-app/src/styles.scss"
+          "apps/exam-app/src/styles.scss",
+          "node_modules/ngx-toastr/toastr.css"
         ]
       },
       "configurations": {

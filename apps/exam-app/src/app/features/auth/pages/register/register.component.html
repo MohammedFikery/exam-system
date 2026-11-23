@@ -1,1 +1,40 @@
-<p>register works!</p>
+<section class="w-full">
+  <h1 class="text-text-primary mb-8 text-4xl font-bold tracking-tight">Create Account</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="w-full">
+      <label for="email" class="text-text-primary mb-2 block text-base font-medium"> Email </label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="user@example.com"
+        autocomplete="email"
+        aria-describedby="email-error"
+        [attr.aria-invalid]="email.touched && email.invalid"
+        class="border-border-default text-text-primary placeholder:text-text-muted focus:border-primary focus:ring-primary/15 h-14 w-full border bg-transparent px-4 text-base outline-none transition-colors focus:ring-2"
+      />
+
+      @if (email.touched && email.hasError('required')) {
+        <p id="email-error" class="mt-2 text-sm text-red-600" role="alert">Email is required.</p>
+      } @else if (email.touched && email.hasError('email')) {
+        <p id="email-error" class="mt-2 text-sm text-red-600" role="alert">Please enter a valid email address.</p>
+      }
+    </div>
+
+    <button
+      type="submit"
+      class="border-primary text-text-primary hover:bg-primary/10 mt-8 flex w-full cursor-pointer items-center justify-center gap-3 border bg-primary/5 px-6 py-4 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+      [disabled]="isSubmitting()"
+    >
+      <span>{{ isSubmitting() ? 'Please wait...' : 'Next' }}</span>
+      <app-icon name="ArrowRight" [size]="20" />
+    </button>
+  </form>
+
+  <p class="text-text-muted mt-10 text-center text-sm">
+    Already have an account?
+    <a routerLink="/auth/login" class="text-primary font-semibold hover:underline"> Login </a>
+  </p>
+</section>

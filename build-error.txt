@@ -1,0 +1,27 @@
+
+[2m> [22m[2mnx run[22m exam-app:build:development
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation failed. [1.948 seconds] - 2026-11-23T12:01:08.580Z
+[39m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNo matching export in "node_modules/@angular/core/fesm2022/core.mjs" for import "ComponentFactoryResolver"[0m
+    node_modules/ngx-toastr/fesm2022/ngx-toastr.mjs:2:56:
+[37m      2 │ ...inject, Injectable, [32mComponentFactoryResolver[37m, ApplicationRef, Se...
+        ╵                        [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[39m[22m
+
+[2m[31m[39m[22m
+
+[7m[1m[31m NX [39m[22m[27m  [31mRunning target [1mbuild[22m for project exam-app failed[39m
+
+[2mFailed tasks:[22m
+
+[2m-[22m exam-app:build:development
+
+[2mHint: run the command with[22m --verbose [2mfor more details.[22m
+
+  Run duration:      2.6s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     2.6s (1 task)
+  Recoverable time:  <1ms

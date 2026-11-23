@@ -1,0 +1,104 @@
+<section class="w-full">
+  <app-registration-steps [currentStep]="3" />
+
+  <h1 class="text-text-primary mb-2 text-4xl font-bold tracking-tight">Create Account</h1>
+
+  <h2 class="text-text-primary mb-8 text-xl font-semibold">Personal Details</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="firstName" class="text-text-primary mb-2 block font-medium"> First Name <span class="text-red-600">*</span> </label>
+
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          placeholder="First name"
+          autocomplete="given-name"
+          [attr.aria-invalid]="form.controls.firstName.touched && form.controls.firstName.invalid"
+          class="border-border-default text-text-primary placeholder:text-text-muted focus:border-primary h-14 w-full border bg-transparent px-4 outline-none transition-colors"
+        />
+
+        @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+          <p class="mt-1 text-sm text-red-600" role="alert">First name is required.</p>
+        }
+      </div>
+
+      <div>
+        <label for="lastName" class="text-text-primary mb-2 block font-medium"> Last Name <span class="text-red-600">*</span> </label>
+
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          placeholder="Last name"
+          autocomplete="family-name"
+          [attr.aria-invalid]="form.controls.lastName.touched && form.controls.lastName.invalid"
+          class="border-border-default text-text-primary placeholder:text-text-muted focus:border-primary h-14 w-full border bg-transparent px-4 outline-none transition-colors"
+        />
+
+        @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+          <p class="mt-1 text-sm text-red-600" role="alert">Last name is required.</p>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label for="username" class="text-text-primary mb-2 block font-medium"> Username <span class="text-red-600">*</span> </label>
+
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="Enter your username"
+        autocomplete="username"
+        [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
+        class="border-border-default text-text-primary placeholder:text-text-muted focus:border-primary h-14 w-full border bg-transparent px-4 outline-none transition-colors"
+      />
+
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <p class="mt-1 text-sm text-red-600" role="alert">Username is required.</p>
+      }
+    </div>
+
+    <div>
+      <label for="phone" class="text-text-primary mb-2 block font-medium">
+        Phone Number
+        <span class="text-text-muted text-sm font-normal">(Optional)</span>
+      </label>
+
+      <div class="border-border-default focus-within:border-primary flex h-14 items-center border transition-colors">
+        <span class="text-text-muted border-border-default border-r px-3"> +20 </span>
+
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="Phone number"
+          autocomplete="tel-national"
+          class="text-text-primary placeholder:text-text-muted h-full min-w-0 flex-1 bg-transparent px-4 outline-none"
+        />
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="border-primary text-text-primary hover:bg-primary/10 mt-6 flex w-full cursor-pointer items-center justify-center gap-3 border bg-primary/5 px-6 py-4 font-semibold transition-colors"
+    >
+      Next
+      <app-icon name="ArrowRight" [size]="20" />
+    </button>
+  </form>
+
+  <div class="mt-7 text-center">
+    <a
+      routerLink="/auth/verify-otp"
+      [queryParams]="{ email: email() }"
+      class="text-primary inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+    >
+      <app-icon name="ArrowLeft" [size]="18" />
+      Back
+    </a>
+  </div>
+</section>
