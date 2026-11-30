@@ -1,0 +1,61 @@
+﻿@if (label()) {
+  <label [attr.for]="inputId()" class="text-text-primary mb-2 block font-medium" [class.text-sm]="compact()">
+    {{ label() }}
+
+    @if (required()) {
+      <span class="text-red-600" aria-hidden="true">*</span>
+    }
+    <ng-content select="[input-label-end]" />
+  </label>
+}
+
+<div
+  [class.h-12]="!inputClass() && compact()"
+  [class.h-14]="!inputClass() && !compact()"
+  [class]="inputClass() ? 'relative flex min-w-0 flex-1 items-center' : 'flex items-center border transition-colors focus-within:ring-2 ' + borderClasses"
+>
+  <ng-content select="[input-prefix]" />
+  <input
+    [attr.id]="inputId()"
+    [type]="type()"
+    [value]="inputValue() ?? value() ?? ''"
+    [placeholder]="placeholder()"
+    [autocomplete]="autocomplete()"
+    [disabled]="disabled() || inputDisabled()"
+    [readOnly]="readonly()"
+    [attr.required]="required() ? '' : null"
+    [attr.inputmode]="inputMode()"
+    [attr.maxlength]="maxLength()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-invalid]="validationState === 'invalid' ? 'true' : null"
+    [attr.aria-describedby]="descriptionIds"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+    (compositionstart)="startComposition()"
+    (compositionend)="endComposition($event)"
+    [class]="inputClass() ?? 'h-full min-w-0 flex-1 px-4'"
+    [attr.data-validation]="inputClass() ? validationState : null"
+    class="text-text-primary placeholder:text-text-muted bg-transparent outline-none disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-60 read-only:cursor-default data-[validation=invalid]:border-red-600 data-[validation=invalid]:focus:ring-red-600/15 data-[validation=valid]:border-green-600 data-[validation=valid]:focus:ring-green-600/15"
+    [class.text-sm]="!inputClass() && compact()"
+    [class.text-base]="!inputClass() && !compact()"
+  />
+  <ng-content select="[input-suffix]" />
+
+  @if (validationState; as state) {
+    <app-icon
+      aria-hidden="true"
+      class="pointer-events-none shrink-0"
+      [class]="inputClass() ? 'absolute end-0.5' : 'me-3'"
+      [class.text-red-600]="state === 'invalid'"
+      [class.text-green-600]="state === 'valid'"
+      [name]="state === 'valid' ? 'Check' : 'X'"
+      [size]="inputClass() ? 12 : 18"
+    />
+  }
+</div>
+
+@if (validationMessage; as message) {
+  <p [attr.id]="errorId" class="mt-2 text-sm text-red-600" aria-live="polite">
+    {{ message }}
+  </p>
+}

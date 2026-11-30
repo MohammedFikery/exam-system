@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 
 function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
@@ -18,7 +19,7 @@ function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-personal-details',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, InputComponent],
   templateUrl: './personal-details.component.html',
   styleUrl: './personal-details.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

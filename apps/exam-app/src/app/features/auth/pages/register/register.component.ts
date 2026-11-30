@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, IconComponent, RouterLink, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, IconComponent, RouterLink, LoadingButtonComponent, InputComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,20 +44,12 @@ export class RegisterComponent {
 
     const email = this.email.value.trim();
 
-    this.isSubmitting.set(true);
-
-    this.authService
-      .sendEmailVerification({ email })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
-      )
-      .subscribe({
-        next: () => {
-          void this.router.navigate(['/auth/verify-otp'], {
-            queryParams: { email },
-          });
-        },
-      });
+    this.authService.sendEmailVerification({ email }, { destroyRef: this.destroyRef, pending: this.isSubmitting }).subscribe({
+      next: () => {
+        void this.router.navigate(['/auth/verify-otp'], {
+          queryParams: { email },
+        });
+      },
+    });
   }
 }

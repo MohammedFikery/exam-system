@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { NotificationService } from '../../../../core/services/share/notification.service';
 import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 
 @Component({
   selector: 'app-verify-otp',
-  imports: [RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent],
+  imports: [RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent, InputComponent],
   templateUrl: './verify-otp.component.html',
   styleUrl: './verify-otp.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +25,7 @@ export class VerifyOtpComponent {
   private readonly notificationService = inject(NotificationService);
 
   readonly digits = signal<string[]>(Array(6).fill(''));
-  readonly errorMessage = signal<string | null>(null);
+  readonly error = signal<{ field: 'code' | 'email'; message: string } | null>(null);
   readonly isSubmitting = signal(false);
   readonly isResending = signal(false);
 
@@ -91,28 +90,25 @@ export class VerifyOtpComponent {
     }
 
     if (!/^\d{6}$/.test(this.code)) {
-      this.errorMessage.set('Please enter the 6-digit verification code.');
+      this.error.set({ field: 'code', message: 'Please enter the 6-digit verification code.' });
       return;
     }
 
     const email = this.getEmail();
 
     if (!email) {
-      this.errorMessage.set('Email address is missing. Please restart registration.');
+      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
       return;
     }
 
-    this.errorMessage.set(null);
-    this.isSubmitting.set(true);
-
+    this.error.set(null);
     this.authService
-      .confirmEmailVerification({
-        email,
-        code: this.code,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .confirmEmailVerification(
+        {
+          email,
+          code: this.code,
+        },
+        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
       .subscribe({
         next: (response) => {
@@ -135,19 +131,13 @@ export class VerifyOtpComponent {
     const email = this.getEmail();
 
     if (!email) {
-      this.errorMessage.set('Email address is missing. Please restart registration.');
+      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
       return;
     }
 
-    this.errorMessage.set(null);
-    this.isResending.set(true);
-
+    this.error.set(null);
     this.authService
-      .sendEmailVerification({ email })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isResending.set(false)),
-      )
+      .sendEmailVerification({ email }, { destroyRef: this.destroyRef, pending: this.isResending })
       .subscribe({
         next: (response) => {
           this.registrationState.setEmail(email);
@@ -168,7 +158,7 @@ export class VerifyOtpComponent {
     const nextDigits = Array.from({ length: 6 }, (_, index) => numericValue[index] ?? '');
 
     this.digits.set(nextDigits);
-    this.errorMessage.set(null);
+    this.error.set(null);
 
     const inputs = document.querySelectorAll<HTMLInputElement>('[data-otp-container] input');
 
@@ -179,7 +169,7 @@ export class VerifyOtpComponent {
   private updateDigit(index: number, value: string): void {
     this.digits.update((digits) => digits.map((digit, currentIndex) => (currentIndex === index ? value : digit)));
 
-    this.errorMessage.set(null);
+    this.error.set(null);
   }
 
   private focusDigit(input: HTMLInputElement, index: number): void {

@@ -1,16 +1,15 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink, LoadingButtonComponent, IconComponent],
+  imports: [ReactiveFormsModule, RouterLink, LoadingButtonComponent, IconComponent, InputComponent],
   templateUrl: './forgot-password.component.html',
   styleUrl: './forgot-password.component.css',
 })
@@ -45,16 +44,13 @@ export class ForgotPasswordComponent {
 
     const redirectUrl = new URL('/auth/reset-password', window.location.origin).toString();
 
-    this.isSubmitting.set(true);
-
     this.authService
-      .forgotPassword({
-        email,
-        redirectUrl,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .forgotPassword(
+        {
+          email,
+          redirectUrl,
+        },
+        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
       .subscribe({
         next: () => {

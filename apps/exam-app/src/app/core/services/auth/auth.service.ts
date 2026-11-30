@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { DestroyRef, inject, Injectable, WritableSignal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { defer, finalize, Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 
@@ -22,6 +23,11 @@ import { ResetPasswordResponse } from '../../../features/auth/models/reset-passw
 import { SendEmailVerificationRequest } from '../../../features/auth/models/send-email-verification-request.model';
 import { SendEmailVerificationResponse } from '../../../features/auth/models/send-email-verification-response.model';
 
+interface AuthRequestOptions {
+  destroyRef: DestroyRef;
+  pending: WritableSignal<boolean>;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -30,27 +36,42 @@ export class AuthService {
 
   private readonly baseUrl = environment.apiBaseUrl;
 
-  sendEmailVerification(request: SendEmailVerificationRequest): Observable<SendEmailVerificationResponse> {
-    return this.http.post<SendEmailVerificationResponse>(`${this.baseUrl}${API_ENDPOINTS.auth.sendEmailVerification}`, request);
+  sendEmailVerification(request: SendEmailVerificationRequest, options?: AuthRequestOptions): Observable<SendEmailVerificationResponse> {
+    return this.post<SendEmailVerificationResponse>(API_ENDPOINTS.auth.sendEmailVerification, request, options);
   }
 
-  confirmEmailVerification(request: ConfirmEmailVerificationRequest): Observable<ConfirmEmailVerificationResponse> {
-    return this.http.post<ConfirmEmailVerificationResponse>(`${this.baseUrl}${API_ENDPOINTS.auth.confirmEmailVerification}`, request);
+  confirmEmailVerification(request: ConfirmEmailVerificationRequest, options?: AuthRequestOptions): Observable<ConfirmEmailVerificationResponse> {
+    return this.post<ConfirmEmailVerificationResponse>(API_ENDPOINTS.auth.confirmEmailVerification, request, options);
   }
 
-  register(request: RegisterRequest): Observable<RegisterResponse> {
-    return this.http.post<RegisterResponse>(`${this.baseUrl}${API_ENDPOINTS.auth.register}`, request);
+  register(request: RegisterRequest, options?: AuthRequestOptions): Observable<RegisterResponse> {
+    return this.post<RegisterResponse>(API_ENDPOINTS.auth.register, request, options);
   }
 
-  login(request: LoginRequest): Observable<LoginApiResponse> {
-    return this.http.post<LoginApiResponse>(`${this.baseUrl}${API_ENDPOINTS.auth.login}`, request);
+  login(request: LoginRequest, options?: AuthRequestOptions): Observable<LoginApiResponse> {
+    return this.post<LoginApiResponse>(API_ENDPOINTS.auth.login, request, options);
   }
 
-  forgotPassword(request: ForgotPasswordRequest): Observable<unknown> {
-    return this.http.post<unknown>(`${this.baseUrl}${API_ENDPOINTS.auth.forgotPassword}`, request);
+  forgotPassword(request: ForgotPasswordRequest, options?: AuthRequestOptions): Observable<unknown> {
+    return this.post<unknown>(API_ENDPOINTS.auth.forgotPassword, request, options);
   }
 
-  resetPassword(request: ResetPasswordRequest): Observable<ResetPasswordResponse> {
-    return this.http.post<ResetPasswordResponse>(`${this.baseUrl}${API_ENDPOINTS.auth.resetPassword}`, request);
+  resetPassword(request: ResetPasswordRequest, options?: AuthRequestOptions): Observable<ResetPasswordResponse> {
+    return this.post<ResetPasswordResponse>(API_ENDPOINTS.auth.resetPassword, request, options);
+  }
+
+  private post<T>(endpoint: string, request: object, options?: AuthRequestOptions): Observable<T> {
+    const response$ = this.http.post<T>(`${this.baseUrl}${endpoint}`, request);
+
+    if (!options) {
+      return response$;
+    }
+
+    const { destroyRef, pending } = options;
+
+    return defer(() => {
+      pending.set(true);
+      return response$.pipe(finalize(() => pending.set(false)));
+    }).pipe(takeUntilDestroyed(destroyRef));
   }
 }

@@ -1,18 +1,17 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { AuthStateService } from '../../../../core/services/auth/auth-state.service';
 import { NotificationService } from '../../../../core/services/share/notification.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent, InputComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
 })
@@ -34,14 +33,6 @@ export class LoginComponent {
     password: ['', Validators.required],
   });
 
-  get username() {
-    return this.form.controls.username;
-  }
-
-  get password() {
-    return this.form.controls.password;
-  }
-
   togglePassword(): void {
     this.showPassword.update((value) => !value);
   }
@@ -60,16 +51,13 @@ export class LoginComponent {
 
     const { username, password } = this.form.getRawValue();
 
-    this.isSubmitting.set(true);
-
     this.authService
-      .login({
-        username: username.trim(),
-        password,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .login(
+        {
+          username: username.trim(),
+          password,
+        },
+        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
       .subscribe({
         next: (response) => {

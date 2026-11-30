@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, ValidationErrors, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { NotificationService } from '../../../../core/services/share/notification.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
@@ -24,7 +23,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-create-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent, InputComponent],
   templateUrl: './create-password.component.html',
   styleUrl: './create-password.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,18 +47,6 @@ export class CreatePasswordComponent {
     },
     { validators: passwordsMatch },
   );
-
-  get password() {
-    return this.form.controls.password;
-  }
-
-  get confirmPassword() {
-    return this.form.controls.confirmPassword;
-  }
-
-  get hasPasswordMismatch(): boolean {
-    return this.form.hasError('passwordMismatch') && (this.confirmPassword.touched || this.confirmPassword.dirty);
-  }
 
   togglePassword(): void {
     this.showPassword.update((value) => !value);
@@ -90,21 +77,18 @@ export class CreatePasswordComponent {
 
     const { password, confirmPassword } = this.form.getRawValue();
 
-    this.isSubmitting.set(true);
-
     this.authService
-      .register({
-        email,
-        username: personalDetails.username,
-        firstName: personalDetails.firstName,
-        lastName: personalDetails.lastName,
-        phone: personalDetails.phone,
-        password,
-        confirmPassword,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .register(
+        {
+          email,
+          username: personalDetails.username,
+          firstName: personalDetails.firstName,
+          lastName: personalDetails.lastName,
+          phone: personalDetails.phone,
+          password,
+          confirmPassword,
+        },
+        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
       .subscribe({
         next: () => {

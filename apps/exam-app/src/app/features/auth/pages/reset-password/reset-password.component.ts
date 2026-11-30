@@ -1,12 +1,11 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { NotificationService } from '../../../../core/services/share/notification.service';
 import { IconComponent } from '../../../../shared/components/icon/icon.component';
+import { InputComponent } from '../../../../shared/components/input/input.component';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
 
 function passwordsMatch(control: AbstractControl): ValidationErrors | null {
@@ -22,7 +21,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent, InputComponent],
   templateUrl: './reset-password.component.html',
   styleUrl: './reset-password.component.css',
 })
@@ -48,18 +47,6 @@ export class ResetPasswordComponent {
     },
   );
 
-  get password() {
-    return this.form.controls.password;
-  }
-
-  get confirmPassword() {
-    return this.form.controls.confirmPassword;
-  }
-
-  get hasPasswordMismatch(): boolean {
-    return this.form.hasError('passwordMismatch') && (this.confirmPassword.touched || this.confirmPassword.dirty);
-  }
-
   submit(): void {
     if (this.isSubmitting()) {
       return;
@@ -79,17 +66,14 @@ export class ResetPasswordComponent {
 
     const { password, confirmPassword } = this.form.getRawValue();
 
-    this.isSubmitting.set(true);
-
     this.authService
-      .resetPassword({
-        token,
-        newPassword: password,
-        confirmPassword,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .resetPassword(
+        {
+          token,
+          newPassword: password,
+          confirmPassword,
+        },
+        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
       .subscribe({
         next: (response) => {
