@@ -26,8 +26,11 @@ describe('InputComponent', () => {
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const input = root.querySelector('input')!;
-    const border = input.parentElement!;
+    const input = root.querySelector('input');
+    const border = input?.parentElement;
+    if (!input || !border) {
+      throw new Error('Expected the input and its containing element to render.');
+    }
     const validationIcon = () => fixture.debugElement.query(By.directive(IconComponent))?.injector.get(IconComponent).name();
     expect(border.classList.contains('border-border-default')).toBe(true);
     expect(validationIcon()).toBeUndefined();

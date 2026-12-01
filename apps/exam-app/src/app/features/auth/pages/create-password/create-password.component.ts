@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { AbstractControl, ValidationErrors, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
@@ -9,17 +9,7 @@ import { InputComponent } from '../../../../shared/components/input/input.compon
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
 import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
-
-function passwordsMatch(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('password')?.value;
-  const confirmPassword = control.get('confirmPassword')?.value;
-
-  if (!password || !confirmPassword) {
-    return null;
-  }
-
-  return password === confirmPassword ? null : { passwordMismatch: true };
-}
+import { passwordsMatch } from '../../passwords-match.validator';
 
 @Component({
   selector: 'app-create-password',

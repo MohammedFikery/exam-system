@@ -1,13 +1,20 @@
 <section class="flex flex-col gap-6 p-6">
   <app-page-header [title]="(diploma()?.title ?? 'Diploma') + ' Exams'" icon="BookOpenCheck" [showBackButton]="true" (back)="goBack()" />
-  @if (exams().length) {
-    <div class="flex flex-col gap-2">
-      @for (exam of exams(); track exam.id) {
-        <app-exam-card [exam]="exam" (start)="startExam(exam.id)" />
-      }
-    </div>
-    <app-list-footer [hasMore]="false" />
-  } @else {
-    <p class="text-text-muted text-center">No sample exams available for this diploma.</p>
+  <div class="flex flex-col gap-2">
+    @for (item of exams(); track item.id) {
+      <app-exam-card [exam]="item" (start)="startExam(item.id)" />
+    }
+  </div>
+  @if (!loading() && !hasError() && !exams().length && !hasMore()) {
+    <p class="text-text-muted text-center">No exams available.</p>
   }
+  <app-list-footer
+    appInfiniteScroll
+    [loading]="loading()"
+    [hasMore]="hasMore()"
+    [hasError]="hasError()"
+    [disabled]="hasError()"
+    (loadMore)="loadMore()"
+    (retry)="retry()"
+  />
 </section>

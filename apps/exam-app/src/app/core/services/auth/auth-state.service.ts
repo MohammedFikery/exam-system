@@ -1,7 +1,7 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 
-import { RegisteredUser } from '../../../features/auth/models/RegisterResponse';
-import { LoginResponse } from '../../../features/auth/models/login-response.model';
+import type { RegisteredUser } from '../../../features/auth/models/RegisterResponse';
+import type { LoginResponse } from '../../../features/auth/models/login-response.model';
 
 interface AuthSession {
   token: string;

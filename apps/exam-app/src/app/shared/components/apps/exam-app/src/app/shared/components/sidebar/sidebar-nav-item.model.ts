@@ -1,2 +1,1 @@
-export interface SidebarNavItem {
-}
+export type { SidebarNavItem } from '../../../../../../../sidebar/sidebar-nav-item.model';

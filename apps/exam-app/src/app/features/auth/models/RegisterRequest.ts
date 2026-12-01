@@ -1,9 +1,1 @@
-interface RegisterRequest {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-}
+export type { RegisterRequest } from './register-request.model';

@@ -1,10 +1,10 @@
 export const API_ENDPOINTS = {
-  auth: {
-    sendEmailVerification: '/api/auth/send-email-verification',
-    confirmEmailVerification: '/api/auth/confirm-email-verification',
-    register: '/api/auth/register',
-    login: '/api/auth/login',
-    forgotPassword: '/api/auth/forgot-password',
-    resetPassword: '/api/auth/reset-password',
-  },
+ auth: { sendEmailVerification: '/api/auth/send-email-verification', confirmEmailVerification: '/api/auth/confirm-email-verification', register: '/api/auth/register', login: '/api/auth/login', forgotPassword: '/api/auth/forgot-password', resetPassword: '/api/auth/reset-password' },
+ upload: '/api/upload',
+ users: { profile: '/api/users/profile', changePassword: '/api/users/change-password', requestEmail: '/api/users/email/request', confirmEmail: '/api/users/email/confirm', account: '/api/users/account' },
+ diplomas: { getAll: '/api/diplomas', create: '/api/diplomas', getById: (id: string) => `/api/diplomas/${encodeURIComponent(id)}`, update: (id: string) => `/api/diplomas/${encodeURIComponent(id)}`, delete: (id: string) => `/api/diplomas/${encodeURIComponent(id)}` },
+ exams: { getAll: '/api/exams', create: '/api/exams', getById: (id: string) => `/api/exams/${encodeURIComponent(id)}`, update: (id: string) => `/api/exams/${encodeURIComponent(id)}`, delete: (id: string) => `/api/exams/${encodeURIComponent(id)}` },
+ questions: { getByExam: (id: string) => `/api/questions/exam/${encodeURIComponent(id)}`, createForExam: (id: string) => `/api/questions/exam/${encodeURIComponent(id)}`, bulk: (id: string) => `/api/questions/exam/${encodeURIComponent(id)}/bulk`, create: '/api/questions', getById: (id: string) => `/api/questions/${encodeURIComponent(id)}`, update: (id: string) => `/api/questions/${encodeURIComponent(id)}`, delete: (id: string) => `/api/questions/${encodeURIComponent(id)}` },
+ submissions: { getAll: '/api/submissions', create: '/api/submissions', getById: (id: string) => `/api/submissions/${encodeURIComponent(id)}` },
+ admin: { auditLogs: '/api/admin/audit-logs', auditLog: (id: string) => `/api/admin/audit-logs/${encodeURIComponent(id)}`, users: '/api/admin/users', seed: '/api/admin/seed', diplomaImmutable: (id: string) => `/api/admin/diplomas/${encodeURIComponent(id)}/immutable`, examImmutable: (id: string) => `/api/admin/exams/${encodeURIComponent(id)}/immutable`, questionImmutable: (id: string) => `/api/admin/questions/${encodeURIComponent(id)}/immutable`, userImmutable: (id: string) => `/api/admin/users/${encodeURIComponent(id)}/immutable` }, health: '/health',
 } as const;
