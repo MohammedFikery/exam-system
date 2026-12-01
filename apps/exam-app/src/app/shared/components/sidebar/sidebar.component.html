@@ -1,0 +1,13 @@
+<header class="mb-10">
+  <app-brand-logo [showCompanyLogo]="true" />
+</header>
+
+<nav aria-label="Main navigation">
+  <ul class="space-y-3">
+    @for (item of navigationItems; track item.route) {
+      <li>
+        <app-sidebar-nav-item [label]="item.label" [icon]="item.icon" [route]="item.route" />
+      </li>
+    }
+  </ul>
+</nav>

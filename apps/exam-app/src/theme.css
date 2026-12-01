@@ -16,6 +16,11 @@
   --color-auth-gradient-start: #f3f8ff;
   --color-auth-gradient-middle: #d1e5ff;
   --color-auth-gradient-end: #f1f7ff;
+
+  /* Dashboard surfaces */
+  --color-dashboard-background: #f9f9f9;
+  --color-sidebar-background: #eaf1f9;
+  --color-sidebar-active-background: #d9e5f6;
 }
 
 @utility bg-auth-gradient {

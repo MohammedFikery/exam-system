@@ -1,0 +1,14 @@
+@if (showCompanyLogo()) {
+  @if (companyLogoSrc(); as logoSrc) {
+    <img [src]="logoSrc" alt="Elevate" class="h-10 w-auto object-contain" />
+  } @else {
+    <span class="text-3xl font-black tracking-tight text-text-primary">ELEVATE</span>
+  }
+}
+
+<div class="flex flex-row-reverse items-center gap-2 text-lg font-bold text-primary">
+  <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-white" aria-hidden="true">
+    <app-icon name="GraduationCap" [size]="20" />
+  </span>
+  <span>{{ title() }}</span>
+</div>
