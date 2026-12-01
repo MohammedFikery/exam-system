@@ -1,7 +1,15 @@
-<aside class="w-full shrink-0 self-start lg:w-80">
-  <app-sidebar />
+<aside class="w-full shrink-0 bg-sidebar-background lg:h-full lg:w-sidebar">
+  <app-sidebar [navigationItems]="navigationItems">
+    @if (user(); as currentUser) {
+      <app-user-profile-menu sidebar-footer [name]="displayName()" [email]="currentUser.email" (accountSettings)="openAccountSettings()" (logout)="logout()" />
+    }
+  </app-sidebar>
 </aside>
 
-<main class="min-w-0 flex-1">
+<main class="min-w-0 flex-1 lg:min-h-0 lg:overflow-y-auto">
+  @if (breadcrumbItems().length) {
+    <app-breadcrumb [items]="breadcrumbItems()" />
+  }
+
   <router-outlet />
 </main>

@@ -1,14 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 import { SidebarNavItemComponent } from '../sidebar-nav-item/sidebar-nav-item.component';
-import type { AppIconName } from '../icon/icon.registry';
-
-interface SidebarNavItem {
-  readonly label: string;
-  readonly icon: AppIconName;
-  readonly route: string;
-}
+import type { SidebarNavItem } from './sidebar-nav-item.model';
 
 @Component({
   selector: 'app-sidebar',
@@ -16,20 +10,10 @@ interface SidebarNavItem {
   templateUrl: './sidebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'block rounded-2xl bg-sidebar-background p-5 sm:p-6',
+    class: 'flex h-full min-h-0 flex-col p-6 xl:p-10',
   },
 })
 export class SidebarComponent {
-  readonly navigationItems: readonly SidebarNavItem[] = [
-    {
-      label: 'Diplomas',
-      icon: 'GraduationCap',
-      route: '/dashboard/diplomas',
-    },
-    {
-      label: 'Account Settings',
-      icon: 'UserRound',
-      route: '/dashboard/account-settings',
-    },
-  ];
+  readonly navigationItems = input.required<readonly SidebarNavItem[]>();
+  readonly companyLogoSrc = input<string | null>(null);
 }

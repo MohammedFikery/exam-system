@@ -3,8 +3,9 @@
   routerLinkActive
   [routerLinkActiveOptions]="{ exact: exact() }"
   ariaCurrentWhenActive="page"
-  class="flex min-h-14 flex-row-reverse items-center gap-3 border border-transparent px-4 py-3 text-right text-base text-text-muted transition-colors hover:bg-sidebar-active-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[current=page]:border-primary aria-[current=page]:bg-sidebar-active-background aria-[current=page]:text-primary"
+  class="text-text-muted hover:bg-sidebar-active-background hover:text-primary aria-[current=page]:border-primary aria-[current=page]:bg-sidebar-active-background aria-[current=page]:text-primary focus-visible:outline-primary flex min-h-14 items-center gap-3 border border-transparent px-4 py-3 font-mono text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
 >
-  <app-icon class="shrink-0" aria-hidden="true" [name]="icon()" [size]="20" [strokeWidth]="1.5" />
+  <app-icon class="shrink-0" aria-hidden="true" [name]="icon()" [size]="22" [strokeWidth]="1.5" />
+
   <span>{{ label() }}</span>
 </a>

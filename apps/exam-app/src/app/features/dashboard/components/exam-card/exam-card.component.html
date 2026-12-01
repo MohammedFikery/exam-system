@@ -1,0 +1,14 @@
+<article class="bg-surface flex flex-col gap-3 p-4 font-mono text-text-primary">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-lg font-semibold text-primary">{{ exam().title }}</h2>
+    <div class="flex gap-4 text-sm text-text-secondary">
+      <span>{{ exam().questionCount }} Questions</span>
+      <span>{{ exam().durationMinutes }} minutes</span>
+    </div>
+  </div>
+  <p class="text-sm leading-relaxed" [class.line-clamp-3]="!expanded()">{{ exam().description }}</p>
+  <div class="flex items-center justify-end gap-4">
+    <button type="button" class="cursor-pointer text-sm text-primary" [attr.aria-expanded]="expanded()" (click)="toggleDescription()">{{ expanded() ? 'See Less' : 'See More' }}</button>
+    <button type="button" class="bg-primary hover:bg-primary-hover cursor-pointer px-6 py-2 text-white" (click)="start.emit()">START</button>
+  </div>
+</article>

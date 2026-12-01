@@ -1,0 +1,17 @@
+<button
+  type="button"
+  (click)="selected.emit()"
+  class="group relative block aspect-3/4 w-full cursor-pointer overflow-hidden text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+>
+  <img [src]="imageUrl()" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+
+  <div class="bg-primary/80 absolute inset-x-2 bottom-2 max-h-[calc(100%-1rem)] overflow-y-auto p-4 font-mono text-white backdrop-blur-sm">
+    <h2 class="mb-1 text-xl leading-tight font-semibold">
+      {{ title() }}
+    </h2>
+
+    <p class="line-clamp-2 text-sm leading-snug text-white/90 group-hover:line-clamp-none group-focus-visible:line-clamp-none">
+      {{ description() }}
+    </p>
+  </div>
+</button>

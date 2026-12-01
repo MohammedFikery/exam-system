@@ -14,6 +14,12 @@ import {
   LucideX,
   LucideMenu,
   LucideLoaderCircle,
+  LucideFolderCode,
+  LucideEllipsisVertical,
+  LucideLogOut,
+  LucideChevronLeft,
+  LucideBookOpenCheck,
+  LucideChevronDown,
 } from '@lucide/angular';
 
 export const APP_ICONS = {
@@ -32,6 +38,12 @@ export const APP_ICONS = {
   X: LucideX,
   Menu: LucideMenu,
   LoaderCircle: LucideLoaderCircle,
+  FolderCode: LucideFolderCode,
+  EllipsisVertical: LucideEllipsisVertical,
+  LogOut: LucideLogOut,
+  ChevronLeft: LucideChevronLeft,
+  BookOpenCheck: LucideBookOpenCheck,
+  ChevronDown: LucideChevronDown,
 } as const;
 
 export type AppIconName = keyof typeof APP_ICONS;

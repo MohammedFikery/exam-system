@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+
 import { IconComponent } from '../icon/icon.component';
 import type { AppIconName } from '../icon/icon.registry';
 

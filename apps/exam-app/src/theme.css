@@ -18,16 +18,14 @@
   --color-auth-gradient-end: #f1f7ff;
 
   /* Dashboard surfaces */
-  --color-dashboard-background: #f9f9f9;
-  --color-sidebar-background: #eaf1f9;
-  --color-sidebar-active-background: #d9e5f6;
+  --color-dashboard-background: #f6f7f8;
+  --color-sidebar-background: #eff6ff;
+  --color-sidebar-active-background: #dbeafe;
+
+  /* Dashboard dimensions */
+  --spacing-sidebar: 25%;
 }
 
 @utility bg-auth-gradient {
-  background-image: linear-gradient(
-    125deg,
-    var(--color-auth-gradient-start) 0%,
-    var(--color-auth-gradient-middle) 52%,
-    var(--color-auth-gradient-end) 100%
-  );
+  background-image: linear-gradient(125deg, var(--color-auth-gradient-start) 0%, var(--color-auth-gradient-middle) 52%, var(--color-auth-gradient-end) 100%);
 }

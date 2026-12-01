@@ -1,0 +1,9 @@
+<section class="flex flex-col gap-6 p-6">
+  <app-page-header title="Diplomas" icon="GraduationCap" />
+  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+    @for (diploma of diplomas(); track diploma.id) {
+      <app-diploma-card [title]="diploma.title" [description]="diploma.description" [imageUrl]="diploma.imageUrl" (selected)="openDiploma(diploma.id)" />
+    }
+  </div>
+  <app-list-footer appInfiniteScroll [hasMore]="hasMore()" (loadMore)="loadMore()" />
+</section>
