@@ -1,12 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-diploma-card',
   templateUrl: './diploma-card.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class: 'block min-w-0',
-  },
 })
 export class DiplomaCardComponent {
   readonly title = input.required<string>();

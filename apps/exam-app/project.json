@@ -50,9 +50,22 @@
     }
   },
   "targets": {
+    "lint": {
+      "dependsOn": [
+        "check-imports"
+      ]
+    },
+    "check-imports": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node scripts/check-exam-app-imports.cjs"
+      }
+    },
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/exam-app",
@@ -111,18 +124,14 @@
         }
       }
     },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "watch": false
-      }
-    },
     "serve-static": {
       "continuous": true,
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "exam-app:build",

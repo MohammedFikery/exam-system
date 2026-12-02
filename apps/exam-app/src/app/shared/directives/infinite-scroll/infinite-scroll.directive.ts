@@ -7,7 +7,6 @@ export class InfiniteScrollDirective {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly loading = input(false);
   readonly hasMore = input(true);
   readonly disabled = input(false);
 
@@ -25,13 +24,12 @@ export class InfiniteScrollDirective {
 
     effect((onCleanup) => {
       const ready = this.ready();
-      const loading = this.loading();
       const hasMore = this.hasMore();
       const disabled = this.disabled();
       const root = this.root();
       const rootMargin = this.rootMargin();
 
-      if (!ready || loading || !hasMore || disabled || typeof IntersectionObserver === 'undefined') {
+      if (!ready || !hasMore || disabled || typeof IntersectionObserver === 'undefined') {
         return;
       }
 
@@ -39,7 +37,7 @@ export class InfiniteScrollDirective {
 
       const observer = new IntersectionObserver(
         (entries) => {
-          if (requested || this.destroyRef.destroyed || this.loading() || this.disabled() || !this.hasMore()) {
+          if (requested || this.destroyRef.destroyed || this.disabled() || !this.hasMore()) {
             return;
           }
 

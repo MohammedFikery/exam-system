@@ -1,12 +1,17 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
-import { ResultChartComponent } from '../../components/result-chart/result-chart.component';
-import { ExamService } from '../../../../core/services/exam/exam.service';
-import { QuestionService } from '../../../../core/services/question/question.service';
-import { SubmissionService } from '../../../../core/services/submission/submission.service';
-import type { ExamDto, QuestionDto } from '../../models/api-contracts.model';
-import type { SubmissionCreateResponse } from '../../models/submission-api.model';
+
+import { EMPTY, finalize, switchMap } from 'rxjs';
+
+import { ExamService } from '@core/services/exam/exam.service';
+import { QuestionService } from '@core/services/question/question.service';
+import { SubmissionService } from '@core/services/submission/submission.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { ResultChartComponent } from '@dashboard/components/result-chart/result-chart.component';
+import type { ExamDto, QuestionDto } from '@dashboard/models/api-contracts.model';
+import type { SubmissionCreateResponse } from '@dashboard/models/submission-api.model';
+import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 
 @Component({
   selector: 'app-quiz',
@@ -17,6 +22,7 @@ export class QuizComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
   private readonly examService = inject(ExamService);
   private readonly questionService = inject(QuestionService);
   private readonly submissionService = inject(SubmissionService);
@@ -24,8 +30,7 @@ export class QuizComponent {
   private readonly examId = this.route.snapshot.paramMap.get('examId') ?? '';
   protected readonly exam = signal<ExamDto | undefined>(undefined);
   protected readonly questions = signal<readonly QuestionDto[]>([]);
-  protected readonly loading = signal(false);
-  private readonly examLoading = signal(false);
+  private readonly requestInFlight = signal(false);
   protected readonly submitting = signal(false);
   protected readonly loadError = signal(false);
   protected readonly submitError = signal(false);
@@ -60,51 +65,38 @@ export class QuizComponent {
     this.destroyRef.onDestroy(() => clearInterval(timer));
   }
   protected load(): void {
-    if (this.loading() || this.examLoading()) {
-      return;
-    }
+    if (this.requestInFlight()) return;
 
     this.loadError.set(false);
-
+    this.requestInFlight.set(true);
     this.examService
-      .getById(this.examId, {
-        destroyRef: this.destroyRef,
-        pending: this.examLoading,
-      })
-      .subscribe({
-        next: (response) => {
+      .getById(this.examId)
+      .pipe(
+        switchMap((response) => {
           const exam = response.payload?.exam;
 
           if (!response.status || !exam || exam.diplomaId !== this.diplomaId || !exam.duration || exam.duration <= 0) {
             this.loadError.set(true);
-            return;
+            return EMPTY;
           }
 
           this.exam.set(exam);
+          return this.questionService.getByExam(this.examId);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.requestInFlight.set(false)),
+      )
+      .subscribe({
+        next: (response) => {
+          this.questions.set(response.payload.questions.filter((question) => !!question.id && !!question.answers?.length));
 
-          this.questionService
-            .getByExam(
-              this.examId,
-              {},
-              {
-                destroyRef: this.destroyRef,
-                pending: this.loading,
-              },
-            )
-            .subscribe({
-              next: (response) => {
-                this.questions.set(response.payload.questions.filter((question) => !!question.id && !!question.answers?.length));
-
-                if (this.questions().length) {
-                  this.restart();
-                } else {
-                  this.loadError.set(true);
-                }
-              },
-              error: () => this.loadError.set(true),
-            });
+          if (this.questions().length) {
+            this.restart();
+          } else {
+            this.loadError.set(true);
+          }
         },
-        error: () => this.loadError.set(true),
+        error: (error: unknown) => this.handleRequestError(error, () => this.loadError.set(true)),
       });
   }
   protected select(id: string | undefined, option: string | undefined): void {
@@ -122,12 +114,21 @@ export class QuizComponent {
   protected submit(): void {
     if (this.finished() || this.submitting() || !this.questions().length || !this.startedAt) return;
     this.submitError.set(false);
+    this.submitting.set(true);
     this.submissionService
-      .create(
-        { examId: this.examId, startedAt: this.startedAt, answers: Object.entries(this.answers()).map(([questionId, answerId]) => ({ questionId, answerId })) },
-        { destroyRef: this.destroyRef, pending: this.submitting },
+      .create({
+        examId: this.examId,
+        startedAt: this.startedAt,
+        answers: Object.entries(this.answers()).map(([questionId, answerId]) => ({ questionId, answerId })),
+      })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.submitting.set(false)),
       )
-      .subscribe({ next: (r) => this.result.set(r.payload), error: () => this.submitError.set(true) });
+      .subscribe({
+        next: (response) => this.result.set(response.payload),
+        error: (error: unknown) => this.handleRequestError(error, () => this.submitError.set(true)),
+      });
   }
   protected restart(): void {
     this.answers.set({});

@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+
 import type { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
-import { API_ENDPOINTS } from '../../constants/api-endpoints';
-import { type RequestOptions, trackRequest, queryParams } from '../share/request-lifecycle';
+
+import { API_ENDPOINTS } from '@core/constants/api-endpoints';
+import { queryParams } from '@core/utils/query-params.util';
 import type {
   DiplomaGetAllQuery,
   DiplomaGetAllResponse,
@@ -13,24 +14,25 @@ import type {
   DiplomaUpdateRequest,
   DiplomaUpdateResponse,
   DiplomaDeleteResponse,
-} from '../../../features/dashboard/models/diploma-api.model';
+} from '@dashboard/contracts';
+import { environment } from '@env/environment';
 @Injectable({ providedIn: 'root' })
 export class DiplomaService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
-  getAll(query: DiplomaGetAllQuery = {}, options?: RequestOptions): Observable<DiplomaGetAllResponse> {
-    return trackRequest(this.http.get<DiplomaGetAllResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getAll, { params: queryParams(query) }), options);
+  getAll(query: DiplomaGetAllQuery = {}): Observable<DiplomaGetAllResponse> {
+    return this.http.get<DiplomaGetAllResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getAll, { params: queryParams(query) });
   }
-  create(request: DiplomaCreateRequest, options?: RequestOptions): Observable<DiplomaCreateResponse> {
-    return trackRequest(this.http.post<DiplomaCreateResponse>(this.baseUrl + API_ENDPOINTS.diplomas.create, request), options);
+  create(request: DiplomaCreateRequest): Observable<DiplomaCreateResponse> {
+    return this.http.post<DiplomaCreateResponse>(this.baseUrl + API_ENDPOINTS.diplomas.create, request);
   }
-  getById(id: string, options?: RequestOptions): Observable<DiplomaGetByIdResponse> {
-    return trackRequest(this.http.get<DiplomaGetByIdResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getById(id)), options);
+  getById(id: string): Observable<DiplomaGetByIdResponse> {
+    return this.http.get<DiplomaGetByIdResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getById(id));
   }
-  update(id: string, request: DiplomaUpdateRequest, options?: RequestOptions): Observable<DiplomaUpdateResponse> {
-    return trackRequest(this.http.put<DiplomaUpdateResponse>(this.baseUrl + API_ENDPOINTS.diplomas.update(id), request), options);
+  update(id: string, request: DiplomaUpdateRequest): Observable<DiplomaUpdateResponse> {
+    return this.http.put<DiplomaUpdateResponse>(this.baseUrl + API_ENDPOINTS.diplomas.update(id), request);
   }
-  delete(id: string, options?: RequestOptions): Observable<DiplomaDeleteResponse> {
-    return trackRequest(this.http.delete<DiplomaDeleteResponse>(this.baseUrl + API_ENDPOINTS.diplomas.delete(id)), options);
+  delete(id: string): Observable<DiplomaDeleteResponse> {
+    return this.http.delete<DiplomaDeleteResponse>(this.baseUrl + API_ENDPOINTS.diplomas.delete(id));
   }
 }

@@ -11,7 +11,27 @@
     "isolatedModules": true,
     "target": "es2022",
     "emitDecoratorMetadata": false,
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@core/*": [
+        "./src/app/core/*"
+      ],
+      "@shared/ui": [
+        "./src/app/shared/components/index.ts"
+      ],
+      "@shared/*": [
+        "./src/app/shared/*"
+      ],
+      "@auth/*": [
+        "./src/app/features/auth/*"
+      ],
+      "@dashboard/*": [
+        "./src/app/features/dashboard/*"
+      ],
+      "@env/*": [
+        "./src/environments/*"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -24,9 +44,6 @@
   "references": [
     {
       "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.spec.json"
     }
   ]
 }

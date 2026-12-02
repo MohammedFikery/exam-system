@@ -1,11 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-export interface PersonalDetails {
-  firstName: string;
-  lastName: string;
-  username: string;
-  phone: string;
-}
+import type { PersonalDetails } from '@core/interfaces/personal-details.interface';
 
 @Injectable({ providedIn: 'root' })
 export class RegistrationStateService {

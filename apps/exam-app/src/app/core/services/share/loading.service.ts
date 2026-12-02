@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+
 import { NgxSpinnerService } from 'ngx-spinner';
 
 @Injectable({
@@ -8,8 +9,6 @@ export class LoadingService {
   private readonly spinner = inject(NgxSpinnerService);
 
   private readonly activeRequests = signal(0);
-
-  readonly isLoading = this.activeRequests.asReadonly();
 
   show(): void {
     const currentCount = this.activeRequests();

@@ -1,19 +1,20 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { NotificationService } from '../../../../core/services/share/notification.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { InputComponent } from '../../../../shared/components/input/input.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
-import { passwordsMatch } from '../../passwords-match.validator';
+import { finalize } from 'rxjs';
+
+import { passwordsMatch } from '@auth/passwords-match.validator';
+import { AuthService } from '@core/services/auth/auth.service';
+import { NotificationService } from '@core/services/share/notification.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { InputComponent, FormButtonComponent, PasswordVisibilityToggleComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent, InputComponent],
+  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './reset-password.component.html',
-  styleUrl: './reset-password.component.css',
 })
 export class ResetPasswordComponent {
   private readonly fb = inject(FormBuilder);
@@ -22,10 +23,10 @@ export class ResetPasswordComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
 
-  readonly showPassword = signal(false);
-  readonly showConfirmPassword = signal(false);
   readonly isSubmitting = signal(false);
+  readonly errorMessage = signal<string | null>(null);
 
   readonly form = this.fb.nonNullable.group(
     {
@@ -42,6 +43,8 @@ export class ResetPasswordComponent {
       return;
     }
 
+    this.errorMessage.set(null);
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -50,12 +53,13 @@ export class ResetPasswordComponent {
     const token = this.route.snapshot.queryParamMap.get('token');
 
     if (!token) {
-      this.notificationService.error('Invalid or missing password reset token.');
+      this.errorMessage.set('Invalid or missing password reset token.');
       return;
     }
 
     const { password, confirmPassword } = this.form.getRawValue();
 
+    this.isSubmitting.set(true);
     this.authService
       .resetPassword(
         {
@@ -63,9 +67,10 @@ export class ResetPasswordComponent {
           newPassword: password,
           confirmPassword,
         },
-        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.notificationService.success(response.message);
 

@@ -1,20 +1,41 @@
-<section class="flex flex-col gap-6 p-6">
-  <app-page-header title="Diplomas" icon="GraduationCap" />
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-    @for (item of diplomas(); track item.id) {
-      <app-diploma-card [title]="item.title" [description]="item.description" [imageUrl]="item.imageUrl" (selected)="openDiploma(item.id)" />
+<section class="flex h-full min-h-0 flex-col gap-6 p-6">
+  <app-page-header title="Diplomas" icon="GraduationCap" class="shrink-0" />
+
+  <div #listViewport class="min-h-0 flex-1 overflow-y-auto lg:[container-type:size]">
+    <div class="flex flex-col" [class.min-h-full]="hasMore() && !hasError()">
+      <div class="grid auto-rows-[280px] grid-cols-1 gap-2 sm:grid-cols-2 lg:auto-rows-[calc((100cqh-4.5rem)/2)] lg:grid-cols-3">
+        @for (item of diplomas(); track item.id) {
+          <app-diploma-card [title]="item.title" [description]="item.description" [imageUrl]="item.imageUrl" (selected)="openDiploma(item.id)" />
+        }
+      </div>
+
+      @if (!hasError() && !diplomas().length && !hasMore()) {
+        <p class="text-text-muted text-center">No diplomas available.</p>
+      }
+
+      @if (hasMore()) {
+        <div
+          appInfiniteScroll
+          class="h-px shrink-0"
+          [root]="listViewport"
+          rootMargin="0px 0px -64px 0px"
+          [disabled]="requestInFlight() || hasError()"
+          (loadMore)="loadMore()"
+        ></div>
+      }
+
+      <app-list-footer class="mt-auto min-h-16" [class.invisible]="requestInFlight()" [hasMore]="hasMore()" [hasError]="hasError()" (retry)="retry()" />
+    </div>
+
+    @if (hasMore()) {
+      <div
+        appInfiniteScroll
+        class="mt-px h-px"
+        [root]="listViewport"
+        rootMargin="0px"
+        [disabled]="requestInFlight() || hasError()"
+        (loadMore)="loadMore()"
+      ></div>
     }
   </div>
-  @if (!loading() && !hasError() && !diplomas().length && !hasMore()) {
-    <p class="text-text-muted text-center">No diplomas available.</p>
-  }
-  <app-list-footer
-    appInfiniteScroll
-    [loading]="loading()"
-    [hasMore]="hasMore()"
-    [hasError]="hasError()"
-    [disabled]="hasError()"
-    (loadMore)="loadMore()"
-    (retry)="retry()"
-  />
 </section>

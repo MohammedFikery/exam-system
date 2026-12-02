@@ -1,19 +1,43 @@
 <section class="flex flex-col gap-6 p-6">
-  @if (loadError()) { <p role="alert">Unable to load exam.</p><button type="button" class="text-primary" (click)="load()">Retry</button> } @else if (loading() || !questions().length) { <p>Loading exam…</p> } @else if (exam(); as currentExam) {
+  @if (loadError()) {
+    <p role="alert">Unable to load exam.</p>
+    <button type="button" class="text-primary" (click)="load()">Retry</button>
+  } @else if (questions().length && exam(); as currentExam) {
     <app-page-header [title]="currentExam.title + ' Questions'" icon="BookOpenCheck" [showBackButton]="true" (back)="explore()" />
     <div class="bg-surface p-6 font-mono text-text-primary">
       <div class="flex items-center gap-6">
         <div class="min-w-0 flex-1">
           <div class="mb-2 flex flex-wrap justify-between gap-2 text-sm">
             <span>{{ currentExam.diploma?.title }} - {{ (currentExam.title ?? '').replace(' Exam', '') }} Quiz</span>
-            <span>Question <strong class="text-primary">{{ finished() ? questions().length : index() + 1 }}</strong> of {{ questions().length }}</span>
+            <span
+              >Question <strong class="text-primary">{{ finished() ? questions().length : index() + 1 }}</strong> of {{ questions().length }}</span
+            >
           </div>
-          <div class="h-4 bg-sidebar-background" role="progressbar" [attr.aria-valuenow]="progress()" aria-label="Question progress"><div class="h-full bg-primary" [style.width.%]="progress()"></div></div>
+          <div class="h-4 bg-sidebar-background" role="progressbar" [attr.aria-valuenow]="progress()" aria-label="Question progress">
+            <div class="h-full bg-primary" [style.width.%]="progress()"></div>
+          </div>
         </div>
         @if (!finished()) {
-          <div class="relative grid size-16 shrink-0 place-items-center border-l border-border-default pl-2" role="timer" [attr.aria-label]="clock() + ' remaining'">
-            <svg viewBox="0 0 64 64" class="absolute inset-0 size-full" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke-width="9" class="stroke-primary/15"/><circle cx="32" cy="32" r="26" fill="none" stroke-width="9" pathLength="100" [attr.stroke-dasharray]="timePercent() + ' 100'" transform="rotate(-90 32 32)" class="stroke-primary"/></svg>
-            <span class="relative text-xs">{{ clock() }}</span>
+          <div
+            class="relative grid size-16 shrink-0 place-items-center before:absolute before:inset-y-0 before:start-0 before:border-s before:border-border-default"
+            role="timer"
+            [attr.aria-label]="clock() + ' remaining'"
+          >
+            <svg viewBox="0 0 64 64" class="absolute inset-0 size-full" aria-hidden="true">
+              <circle cx="32" cy="32" r="26" fill="none" stroke-width="9" class="stroke-primary/15" />
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                fill="none"
+                stroke-width="9"
+                pathLength="100"
+                [attr.stroke-dasharray]="timePercent() + ' 100'"
+                transform="rotate(-90 32 32)"
+                class="stroke-primary"
+              />
+            </svg>
+            <span class="relative text-xs leading-none tabular-nums">{{ clock() }}</span>
           </div>
         }
       </div>
@@ -23,9 +47,13 @@
           <app-result-chart [correct]="correct()" [incorrect]="incorrect()" />
           <div class="max-h-[32rem] space-y-5 overflow-y-auto border border-dashed border-primary/25 p-4">
             @for (q of result()?.analytics ?? []; track $index) {
- <article class="space-y-2"><h3 class="font-semibold text-primary">{{ q.questionText }}</h3>
- @if (!q.isCorrect) { <p class="bg-red-50 p-4 text-sm">{{ q.selectedAnswer ? answerText(q.selectedAnswer) : 'Not answered' }}</p> }
- <p class="bg-emerald-50 p-4 text-sm">{{ answerText(q.correctAnswer) }}</p></article>
+              <article class="space-y-2">
+                <h3 class="font-semibold text-primary">{{ q.questionText }}</h3>
+                @if (!q.isCorrect) {
+                  <p class="bg-red-50 p-4 text-sm">{{ q.selectedAnswer ? answerText(q.selectedAnswer) : 'Not answered' }}</p>
+                }
+                <p class="bg-emerald-50 p-4 text-sm">{{ answerText(q.correctAnswer) }}</p>
+              </article>
             }
           </div>
         </div>
@@ -34,17 +62,39 @@
           <legend class="mb-4 text-xl font-semibold text-primary">{{ q.text }}</legend>
           @for (option of q.answers ?? []; track option.id) {
             <label class="flex cursor-pointer items-center gap-3 bg-dashboard-background p-4 text-sm hover:bg-primary/5">
-              <input type="radio" [name]="'question-' + q.id" [checked]="answers()[q.id ?? ''] === option.id" (change)="select(q.id, option.id)" [disabled]="submitting() || submitError() || remaining() === 0" class="accent-primary" />{{ option.text }}
+              <input
+                type="radio"
+                [name]="'question-' + q.id"
+                [checked]="answers()[q.id ?? ''] === option.id"
+                (change)="select(q.id, option.id)"
+                [disabled]="submitting() || submitError() || remaining() === 0"
+                class="accent-primary"
+              />{{ option.text }}
             </label>
           }
         </fieldset>
       }
       <div class="mt-10 grid grid-cols-2 gap-4 text-sm">
-        <button type="button" class="cursor-pointer bg-gray-200 p-4 disabled:cursor-not-allowed disabled:text-gray-400" [disabled]="submitting() || (!finished() && index() === 0)" (click)="finished() ? restart() : previous()">{{ finished() ? '↶ Restart' : '‹ Previous' }}</button>
-        <button type="button" class="cursor-pointer bg-primary p-4 text-white hover:bg-primary-hover" [disabled]="submitting() || !questions().length" (click)="finished() ? explore() : next()">{{ finished() ? 'Explore' : submitError() ? 'Retry submission' : index() === questions().length - 1 ? 'Submit' : 'Next ›' }}</button>
+        <button
+          type="button"
+          class="cursor-pointer bg-gray-200 p-4 disabled:cursor-not-allowed disabled:text-gray-400"
+          [disabled]="submitting() || (!finished() && index() === 0)"
+          (click)="finished() ? restart() : previous()"
+        >
+          {{ finished() ? '↶ Restart' : '‹ Previous' }}
+        </button>
+        <button
+          type="button"
+          class="cursor-pointer bg-primary p-4 text-white hover:bg-primary-hover"
+          [disabled]="submitting() || !questions().length"
+          (click)="finished() ? explore() : next()"
+        >
+          {{ finished() ? 'Explore' : submitError() ? 'Retry submission' : index() === questions().length - 1 ? 'Submit' : 'Next ›' }}
+        </button>
       </div>
     </div>
   } @else {
-    <p role="alert">Exam not found.</p><button type="button" class="text-primary" (click)="explore()">Back to exams</button>
+    <p role="alert">Exam not found.</p>
+    <button type="button" class="text-primary" (click)="explore()">Back to exams</button>
   }
 </section>

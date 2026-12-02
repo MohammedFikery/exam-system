@@ -1,20 +1,20 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { NotificationService } from '../../../../core/services/share/notification.service';
-import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { InputComponent } from '../../../../shared/components/input/input.component';
-import { RegistrationStepsComponent } from '../../components/registration-steps.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
+import { finalize } from 'rxjs';
+
+import { RegistrationStepsComponent } from '@auth/components/registration-steps.component';
+import { AuthService } from '@core/services/auth/auth.service';
+import { RegistrationStateService } from '@core/services/auth/registration-state.service';
+import { NotificationService } from '@core/services/share/notification.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-verify-otp',
-  imports: [RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent, InputComponent],
+  imports: [RouterLink, IconComponent, RegistrationStepsComponent, FormButtonComponent, InputComponent],
   templateUrl: './verify-otp.component.html',
-  styleUrl: './verify-otp.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VerifyOtpComponent {
   private readonly authService = inject(AuthService);
@@ -22,6 +22,7 @@ export class VerifyOtpComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
   private readonly notificationService = inject(NotificationService);
 
   readonly digits = signal<string[]>(Array(6).fill(''));
@@ -102,23 +103,22 @@ export class VerifyOtpComponent {
     }
 
     this.error.set(null);
+    this.isSubmitting.set(true);
     this.authService
       .confirmEmailVerification(
         {
           email,
           code: this.code,
         },
-        { destroyRef: this.destroyRef, pending: this.isSubmitting },
       )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.registrationState.markEmailVerified(email);
           this.notificationService.success(response.message);
 
           void this.router.navigate(['/auth/personal-details']);
-        },
-        error: () => {
-          // HTTP errors are handled by the global ErrorInterceptor.
         },
       });
   }
@@ -136,9 +136,12 @@ export class VerifyOtpComponent {
     }
 
     this.error.set(null);
+    this.isResending.set(true);
     this.authService
-      .sendEmailVerification({ email }, { destroyRef: this.destroyRef, pending: this.isResending })
+      .sendEmailVerification({ email })
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isResending.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.registrationState.setEmail(email);
           this.registrationState.verifiedEmail.set(null);

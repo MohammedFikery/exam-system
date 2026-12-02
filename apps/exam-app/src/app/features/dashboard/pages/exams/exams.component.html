@@ -1,20 +1,41 @@
-<section class="flex flex-col gap-6 p-6">
-  <app-page-header [title]="(diploma()?.title ?? 'Diploma') + ' Exams'" icon="BookOpenCheck" [showBackButton]="true" (back)="goBack()" />
-  <div class="flex flex-col gap-2">
-    @for (item of exams(); track item.id) {
-      <app-exam-card [exam]="item" (start)="startExam(item.id)" />
+<section class="flex h-full min-h-0 flex-col gap-6 p-6">
+  <app-page-header [title]="(diploma()?.title ?? 'Diploma') + ' Exams'" icon="BookOpenCheck" [showBackButton]="true" (back)="goBack()" class="shrink-0" />
+
+  <div #listViewport class="min-h-0 flex-1 overflow-y-auto">
+    <div class="flex flex-col" [class.min-h-full]="hasMore() && !hasError()">
+      <div class="flex flex-col gap-2">
+        @for (item of exams(); track item.id) {
+          <app-exam-card [exam]="item" (start)="startExam(item.id)" />
+        }
+      </div>
+
+      @if (!hasError() && !exams().length && !hasMore()) {
+        <p class="text-text-muted text-center">No exams available.</p>
+      }
+
+      @if (hasMore()) {
+        <div
+          appInfiniteScroll
+          class="h-px shrink-0"
+          [root]="listViewport"
+          rootMargin="0px 0px -64px 0px"
+          [disabled]="requestInFlight() || hasError()"
+          (loadMore)="loadMore()"
+        ></div>
+      }
+
+      <app-list-footer class="mt-auto min-h-16" [class.invisible]="requestInFlight()" [hasMore]="hasMore()" [hasError]="hasError()" (retry)="retry()" />
+    </div>
+
+    @if (hasMore()) {
+      <div
+        appInfiniteScroll
+        class="mt-px h-px"
+        [root]="listViewport"
+        rootMargin="0px"
+        [disabled]="requestInFlight() || hasError()"
+        (loadMore)="loadMore()"
+      ></div>
     }
   </div>
-  @if (!loading() && !hasError() && !exams().length && !hasMore()) {
-    <p class="text-text-muted text-center">No exams available.</p>
-  }
-  <app-list-footer
-    appInfiniteScroll
-    [loading]="loading()"
-    [hasMore]="hasMore()"
-    [hasError]="hasError()"
-    [disabled]="hasError()"
-    (loadMore)="loadMore()"
-    (retry)="retry()"
-  />
 </section>

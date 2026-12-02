@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+
 import type { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
-import { API_ENDPOINTS } from '../../constants/api-endpoints';
-import { type RequestOptions, trackRequest, queryParams } from '../share/request-lifecycle';
+
+import { API_ENDPOINTS } from '@core/constants/api-endpoints';
+import { queryParams } from '@core/utils/query-params.util';
 import type {
   QuestionGetByExamQuery,
   QuestionGetByExamResponse,
@@ -17,30 +18,31 @@ import type {
   QuestionUpdateRequest,
   QuestionUpdateResponse,
   QuestionDeleteResponse,
-} from '../../../features/dashboard/models/question-api.model';
+} from '@dashboard/contracts';
+import { environment } from '@env/environment';
 @Injectable({ providedIn: 'root' })
 export class QuestionService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
-  getByExam(id: string, query: QuestionGetByExamQuery = {}, options?: RequestOptions): Observable<QuestionGetByExamResponse> {
-    return trackRequest(this.http.get<QuestionGetByExamResponse>(this.baseUrl + API_ENDPOINTS.questions.getByExam(id), { params: queryParams(query) }), options);
+  getByExam(id: string, query: QuestionGetByExamQuery = {}): Observable<QuestionGetByExamResponse> {
+    return this.http.get<QuestionGetByExamResponse>(this.baseUrl + API_ENDPOINTS.questions.getByExam(id), { params: queryParams(query) });
   }
-  createForExam(id: string, request: QuestionCreateForExamRequest, options?: RequestOptions): Observable<QuestionCreateForExamResponse> {
-    return trackRequest(this.http.post<QuestionCreateForExamResponse>(this.baseUrl + API_ENDPOINTS.questions.createForExam(id), request), options);
+  createForExam(id: string, request: QuestionCreateForExamRequest): Observable<QuestionCreateForExamResponse> {
+    return this.http.post<QuestionCreateForExamResponse>(this.baseUrl + API_ENDPOINTS.questions.createForExam(id), request);
   }
-  bulk(id: string, request: QuestionBulkRequest, options?: RequestOptions): Observable<QuestionBulkResponse> {
-    return trackRequest(this.http.post<QuestionBulkResponse>(this.baseUrl + API_ENDPOINTS.questions.bulk(id), request), options);
+  bulk(id: string, request: QuestionBulkRequest): Observable<QuestionBulkResponse> {
+    return this.http.post<QuestionBulkResponse>(this.baseUrl + API_ENDPOINTS.questions.bulk(id), request);
   }
-  create(request: QuestionCreateRequest, options?: RequestOptions): Observable<QuestionCreateResponse> {
-    return trackRequest(this.http.post<QuestionCreateResponse>(this.baseUrl + API_ENDPOINTS.questions.create, request), options);
+  create(request: QuestionCreateRequest): Observable<QuestionCreateResponse> {
+    return this.http.post<QuestionCreateResponse>(this.baseUrl + API_ENDPOINTS.questions.create, request);
   }
-  getById(id: string, options?: RequestOptions): Observable<QuestionGetByIdResponse> {
-    return trackRequest(this.http.get<QuestionGetByIdResponse>(this.baseUrl + API_ENDPOINTS.questions.getById(id)), options);
+  getById(id: string): Observable<QuestionGetByIdResponse> {
+    return this.http.get<QuestionGetByIdResponse>(this.baseUrl + API_ENDPOINTS.questions.getById(id));
   }
-  update(id: string, request: QuestionUpdateRequest, options?: RequestOptions): Observable<QuestionUpdateResponse> {
-    return trackRequest(this.http.put<QuestionUpdateResponse>(this.baseUrl + API_ENDPOINTS.questions.update(id), request), options);
+  update(id: string, request: QuestionUpdateRequest): Observable<QuestionUpdateResponse> {
+    return this.http.put<QuestionUpdateResponse>(this.baseUrl + API_ENDPOINTS.questions.update(id), request);
   }
-  delete(id: string, options?: RequestOptions): Observable<QuestionDeleteResponse> {
-    return trackRequest(this.http.delete<QuestionDeleteResponse>(this.baseUrl + API_ENDPOINTS.questions.delete(id)), options);
+  delete(id: string): Observable<QuestionDeleteResponse> {
+    return this.http.delete<QuestionDeleteResponse>(this.baseUrl + API_ENDPOINTS.questions.delete(id));
   }
 }

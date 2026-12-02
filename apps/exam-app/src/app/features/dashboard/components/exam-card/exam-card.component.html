@@ -1,14 +1,41 @@
-<article class="bg-surface flex flex-col gap-3 p-4 font-mono text-text-primary">
-  <div class="flex flex-wrap items-center justify-between gap-2">
-    <h2 class="text-lg font-semibold text-primary">{{ exam().title }}</h2>
-    <div class="flex gap-4 text-sm text-text-secondary">
-      <span>{{ exam().questionCount }} Questions</span>
-      <span>{{ exam().durationMinutes }} minutes</span>
+<article class="flex flex-col items-start gap-4 bg-primary/5 p-4 font-mono text-text-primary sm:flex-row sm:gap-5 sm:p-5">
+  @if (exam().imageUrl; as imageUrl) {
+    <img [src]="imageUrl" alt="" loading="lazy" decoding="async" class="size-24 shrink-0 border border-primary/35 bg-primary/10 object-contain sm:size-28 lg:size-32" />
+  }
+
+  <div class="flex min-w-0 w-full flex-1 flex-col gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <h2 class="text-xl font-semibold text-primary sm:text-2xl">{{ exam().title }}</h2>
+      <div class="flex flex-wrap items-center gap-y-1 text-sm sm:text-base">
+        <span class="inline-flex items-center gap-2 border-e border-primary/20 pe-2">
+          <app-icon name="CircleHelp" [size]="18" aria-hidden="true" />
+          {{ exam().questionCount }} Questions
+        </span>
+        <span class="inline-flex items-center gap-2 ps-2">
+          <app-icon name="Timer" [size]="18" aria-hidden="true" />
+          {{ exam().durationMinutes }} minutes
+        </span>
+      </div>
     </div>
-  </div>
-  <p class="text-sm leading-relaxed" [class.line-clamp-3]="!expanded()">{{ exam().description }}</p>
-  <div class="flex items-center justify-end gap-4">
-    <button type="button" class="cursor-pointer text-sm text-primary" [attr.aria-expanded]="expanded()" (click)="toggleDescription()">{{ expanded() ? 'See Less' : 'See More' }}</button>
-    <button type="button" class="bg-primary hover:bg-primary-hover cursor-pointer px-6 py-2 text-white" (click)="start.emit()">START</button>
+
+    @if (description()) {
+      <p class="wrap-break-word text-sm leading-snug text-text-secondary sm:text-base">
+        @if (hasMoreDescription() && !expanded()) {
+          {{ descriptionPreview() }}...
+        } @else {
+          {{ description() }}
+        }
+        @if (hasMoreDescription()) {
+          <button type="button" class="ms-1 cursor-pointer whitespace-nowrap font-semibold text-text-primary hover:underline" [attr.aria-expanded]="expanded()" (click)="toggleDescription()">
+            {{ expanded() ? 'See Less' : 'See More' }}
+          </button>
+        }
+      </p>
+    }
+
+    <button type="button" class="inline-flex cursor-pointer items-center gap-3 self-end bg-primary px-5 py-2 text-sm text-white hover:bg-primary-hover" (click)="start.emit()">
+      START
+      <app-icon name="ArrowRight" [size]="18" aria-hidden="true" />
+    </button>
   </div>
 </article>

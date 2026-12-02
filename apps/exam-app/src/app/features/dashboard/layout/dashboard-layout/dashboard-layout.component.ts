@@ -1,22 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+
 import { filter, map } from 'rxjs';
 
-import { AuthStateService } from '../../../../core/services/auth/auth-state.service';
-import { SidebarComponent } from '../../../../shared/components/sidebar/sidebar.component';
-import type { SidebarNavItem } from '../../../../shared/components/sidebar/sidebar-nav-item.model';
-import { UserProfileMenuComponent } from '../../../../shared/components/user-profile-menu/user-profile-menu.component';
-import { BreadcrumbComponent } from '../../../../shared/components/breadcrumb/breadcrumb.component';
-import type { BreadcrumbItem } from '../../../../shared/components/breadcrumb/breadcrumb-item.model';
+import { AuthStateService } from '@core/services/auth/auth-state.service';
+import type { BreadcrumbItem } from '@shared/interfaces/breadcrumb-item.interface';
+import type { SidebarNavItem } from '@shared/interfaces/sidebar-nav-item.interface';
+import { BreadcrumbComponent } from '@shared/components/breadcrumb/breadcrumb.component';
+import { SidebarComponent } from '@shared/components/sidebar/sidebar.component';
+import { UserProfileMenuComponent } from '@shared/components/user-profile-menu/user-profile-menu.component';
 
 @Component({
   selector: 'app-dashboard-layout',
   imports: [RouterOutlet, SidebarComponent, UserProfileMenuComponent, BreadcrumbComponent],
   templateUrl: './dashboard-layout.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'flex min-h-dvh flex-col bg-dashboard-background lg:h-dvh lg:flex-row lg:overflow-hidden',
+    class: 'flex h-dvh flex-col overflow-hidden bg-dashboard-background lg:flex-row',
   },
 })
 export class DashboardLayoutComponent {

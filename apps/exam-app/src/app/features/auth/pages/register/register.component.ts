@@ -1,23 +1,26 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { InputComponent } from '../../../../shared/components/input/input.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
+
+import { finalize } from 'rxjs';
+
+import { AuthService } from '@core/services/auth/auth.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, IconComponent, RouterLink, LoadingButtonComponent, InputComponent],
+  imports: [ReactiveFormsModule, IconComponent, RouterLink, FormButtonComponent, InputComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
 
   readonly isSubmitting = signal(false);
 
@@ -44,12 +47,20 @@ export class RegisterComponent {
 
     const email = this.email.value.trim();
 
-    this.authService.sendEmailVerification({ email }, { destroyRef: this.destroyRef, pending: this.isSubmitting }).subscribe({
-      next: () => {
-        void this.router.navigate(['/auth/verify-otp'], {
-          queryParams: { email },
-        });
-      },
-    });
+    this.isSubmitting.set(true);
+    this.authService
+      .sendEmailVerification({ email })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.isSubmitting.set(false)),
+      )
+      .subscribe({
+        error: this.handleRequestError,
+        next: () => {
+          void this.router.navigate(['/auth/verify-otp'], {
+            queryParams: { email },
+          });
+        },
+      });
   }
 }

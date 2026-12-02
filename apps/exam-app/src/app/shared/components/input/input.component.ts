@@ -1,7 +1,6 @@
 import {
-  AfterViewInit,
+  type AfterViewInit,
   booleanAttribute,
-  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DestroyRef,
@@ -13,9 +12,9 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { COMPOSITION_BUFFER_MODE, type ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 
-import { COMPOSITION_BUFFER_MODE, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'tel' | 'search' | 'url';
 
@@ -26,7 +25,6 @@ type InputValue = string | number | null;
   standalone: true,
   imports: [IconComponent],
   templateUrl: './input.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': "inputClass() === null ? 'block w-full' : 'contents'",
   },

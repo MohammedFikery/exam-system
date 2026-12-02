@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { IconComponent } from '../icon/icon.component';
-import type { AppIconName } from '../icon/icon.registry';
+import { IconComponent } from '@shared/components/icon/icon.component';
+import type { AppIconName } from '@shared/components/icon/icon.registry';
 
 @Component({
   selector: 'app-sidebar-nav-item',
   imports: [RouterLink, RouterLinkActive, IconComponent],
   templateUrl: './sidebar-nav-item.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block',
   },

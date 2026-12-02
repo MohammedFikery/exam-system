@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+
 import type { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
-import { API_ENDPOINTS } from '../../constants/api-endpoints';
-import { type RequestOptions, trackRequest, queryParams } from '../share/request-lifecycle';
+
+import { API_ENDPOINTS } from '@core/constants/api-endpoints';
+import { queryParams } from '@core/utils/query-params.util';
 import type {
   ExamGetAllQuery,
   ExamGetAllResponse,
@@ -13,24 +14,25 @@ import type {
   ExamUpdateRequest,
   ExamUpdateResponse,
   ExamDeleteResponse,
-} from '../../../features/dashboard/models/exam-api.model';
+} from '@dashboard/contracts';
+import { environment } from '@env/environment';
 @Injectable({ providedIn: 'root' })
 export class ExamService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
-  getAll(query: ExamGetAllQuery = {}, options?: RequestOptions): Observable<ExamGetAllResponse> {
-    return trackRequest(this.http.get<ExamGetAllResponse>(this.baseUrl + API_ENDPOINTS.exams.getAll, { params: queryParams(query) }), options);
+  getAll(query: ExamGetAllQuery = {}): Observable<ExamGetAllResponse> {
+    return this.http.get<ExamGetAllResponse>(this.baseUrl + API_ENDPOINTS.exams.getAll, { params: queryParams(query) });
   }
-  create(request: ExamCreateRequest, options?: RequestOptions): Observable<ExamCreateResponse> {
-    return trackRequest(this.http.post<ExamCreateResponse>(this.baseUrl + API_ENDPOINTS.exams.create, request), options);
+  create(request: ExamCreateRequest): Observable<ExamCreateResponse> {
+    return this.http.post<ExamCreateResponse>(this.baseUrl + API_ENDPOINTS.exams.create, request);
   }
-  getById(id: string, options?: RequestOptions): Observable<ExamGetByIdResponse> {
-    return trackRequest(this.http.get<ExamGetByIdResponse>(this.baseUrl + API_ENDPOINTS.exams.getById(id)), options);
+  getById(id: string): Observable<ExamGetByIdResponse> {
+    return this.http.get<ExamGetByIdResponse>(this.baseUrl + API_ENDPOINTS.exams.getById(id));
   }
-  update(id: string, request: ExamUpdateRequest, options?: RequestOptions): Observable<ExamUpdateResponse> {
-    return trackRequest(this.http.put<ExamUpdateResponse>(this.baseUrl + API_ENDPOINTS.exams.update(id), request), options);
+  update(id: string, request: ExamUpdateRequest): Observable<ExamUpdateResponse> {
+    return this.http.put<ExamUpdateResponse>(this.baseUrl + API_ENDPOINTS.exams.update(id), request);
   }
-  delete(id: string, options?: RequestOptions): Observable<ExamDeleteResponse> {
-    return trackRequest(this.http.delete<ExamDeleteResponse>(this.baseUrl + API_ENDPOINTS.exams.delete(id)), options);
+  delete(id: string): Observable<ExamDeleteResponse> {
+    return this.http.delete<ExamDeleteResponse>(this.baseUrl + API_ENDPOINTS.exams.delete(id));
   }
 }

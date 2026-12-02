@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { type AbstractControl, FormBuilder, ReactiveFormsModule, type ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { InputComponent } from '../../../../shared/components/input/input.component';
-import { RegistrationStepsComponent } from '../../components/registration-steps.component';
+import { RegistrationStepsComponent } from '@auth/components/registration-steps.component';
+import { RegistrationStateService } from '@core/services/auth/registration-state.service';
+import { IconComponent, InputComponent } from '@shared/ui';
 
 function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -21,8 +20,6 @@ function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
   selector: 'app-personal-details',
   imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, InputComponent],
   templateUrl: './personal-details.component.html',
-  styleUrl: './personal-details.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonalDetailsComponent {
   private readonly fb = inject(FormBuilder);

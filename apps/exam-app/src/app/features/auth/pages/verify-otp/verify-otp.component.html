@@ -43,15 +43,15 @@
         [disabled]="isResending() || isSubmitting()"
         class="text-primary cursor-pointer font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {{ isResending() ? 'Sending...' : 'Resend OTP' }}
+        Resend OTP
       </button>
     </p>
 
     <div class="mt-8">
-      <app-loading-button type="submit" variant="outline" [loading]="isSubmitting()" loadingText="Verifying...">
+      <app-form-button type="submit" variant="outline">
         Verify Code
         <app-icon name="ArrowRight" [size]="20" />
-      </app-loading-button>
+      </app-form-button>
     </div>
   </form>
 
