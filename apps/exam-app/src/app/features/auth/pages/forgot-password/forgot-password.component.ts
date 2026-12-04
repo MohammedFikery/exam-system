@@ -48,13 +48,14 @@ export class ForgotPasswordComponent {
 
     this.isSubmitting.set(true);
     this.authService
-      .forgotPassword(
-        {
-          email,
-          redirectUrl,
-        },
+      .forgotPassword({
+        email,
+        redirectUrl,
+      })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.isSubmitting.set(false)),
       )
-      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         error: this.handleRequestError,
         next: () => {

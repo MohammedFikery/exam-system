@@ -25,7 +25,9 @@ export class QuestionService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
   getByExam(id: string, query: QuestionGetByExamQuery = {}): Observable<QuestionGetByExamResponse> {
-    return this.http.get<QuestionGetByExamResponse>(this.baseUrl + API_ENDPOINTS.questions.getByExam(id), { params: queryParams(query) });
+    return this.http.get<QuestionGetByExamResponse>(this.baseUrl + API_ENDPOINTS.questions.getByExam(id), {
+      params: queryParams(query),
+    });
   }
   createForExam(id: string, request: QuestionCreateForExamRequest): Observable<QuestionCreateForExamResponse> {
     return this.http.post<QuestionCreateForExamResponse>(this.baseUrl + API_ENDPOINTS.questions.createForExam(id), request);

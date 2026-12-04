@@ -21,7 +21,9 @@ export class DiplomaService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
   getAll(query: DiplomaGetAllQuery = {}): Observable<DiplomaGetAllResponse> {
-    return this.http.get<DiplomaGetAllResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getAll, { params: queryParams(query) });
+    return this.http.get<DiplomaGetAllResponse>(this.baseUrl + API_ENDPOINTS.diplomas.getAll, {
+      params: queryParams(query),
+    });
   }
   create(request: DiplomaCreateRequest): Observable<DiplomaCreateResponse> {
     return this.http.post<DiplomaCreateResponse>(this.baseUrl + API_ENDPOINTS.diplomas.create, request);
