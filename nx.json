@@ -24,13 +24,6 @@
         "production",
         "^production"
       ]
-    },
-    "@angular/build:unit-test": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^production"
-      ]
     }
   },
   "plugins": [
@@ -46,7 +39,7 @@
       "e2eTestRunner": "none",
       "linter": "eslint",
       "style": "scss",
-      "unitTestRunner": "vitest-angular"
+      "unitTestRunner": "none"
     },
     "@nx/angular:component": {
       "style": "css",

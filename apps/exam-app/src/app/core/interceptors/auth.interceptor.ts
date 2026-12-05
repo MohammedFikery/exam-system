@@ -1,8 +1,8 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import type { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 
-import { environment } from '../../../environments/environment';
-import { AuthStateService } from '../services/auth/auth-state.service';
+import { AuthStateService } from '@core/services/auth/auth-state.service';
+import { environment } from '@env/environment';
 
 const publicEndpoints = new Set([
   '/api/auth/login',

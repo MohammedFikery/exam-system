@@ -1,12 +1,7 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 
-import { RegisteredUser } from '../../../features/auth/models/RegisterResponse';
-import { LoginResponse } from '../../../features/auth/models/login-response.model';
-
-interface AuthSession {
-  token: string;
-  user: RegisteredUser;
-}
+import type { LoginResponse } from '@auth/contracts';
+import type { AuthSession } from '@core/interfaces/auth-session.interface';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStateService {

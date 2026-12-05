@@ -1,0 +1,17 @@
+<header class="mb-16 shrink-0">
+  <app-brand-logo [showCompanyLogo]="true" [companyLogoSrc]="companyLogoSrc()" />
+</header>
+
+<nav class="min-h-0 flex-1 overflow-y-auto" aria-label="Main navigation">
+  <ul class="flex flex-col gap-2">
+    @for (item of navigationItems(); track item.route) {
+      <li>
+        <app-sidebar-nav-item [label]="item.label" [icon]="item.icon" [route]="item.route" [exact]="item.exact ?? false" />
+      </li>
+    }
+  </ul>
+</nav>
+
+<footer class="mt-auto shrink-0 pt-6">
+  <ng-content select="[sidebar-footer]" />
+</footer>

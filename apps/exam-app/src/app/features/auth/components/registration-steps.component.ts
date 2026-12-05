@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
-import { IconComponent } from '../../../shared/components/icon/icon.component';
+
+import { IconComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-registration-steps',
   imports: [IconComponent],
   templateUrl: './registration-steps.component.html',
-  styleUrl: './registration-steps.component.css',
 })
 export class RegistrationStepsComponent {
   readonly currentStep = input.required<number>();

@@ -1,0 +1,25 @@
+<div class="text-text-secondary flex flex-col items-center justify-center gap-1 py-2 text-center font-mono text-base">
+  @switch (state()) {
+    @case ('error') {
+      <span role="alert">Unable to load more items.</span>
+
+      <button
+        type="button"
+        (click)="retry.emit()"
+        class="border-primary text-primary hover:bg-sidebar-active-background focus-visible:outline-primary mt-2 cursor-pointer border px-4 py-2 transition-colors focus-visible:outline-2"
+      >
+        Retry
+      </button>
+    }
+
+    @case ('more') {
+      <span>Scroll to view more</span>
+
+      <app-icon name="ChevronDown" [size]="16" [strokeWidth]="1.5" class="text-text-muted" aria-hidden="true" />
+    }
+
+    @case ('end') {
+      <span>End of list</span>
+    }
+  }
+</div>

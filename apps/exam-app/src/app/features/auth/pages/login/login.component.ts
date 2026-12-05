@@ -2,19 +2,19 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { AuthStateService } from '../../../../core/services/auth/auth-state.service';
-import { NotificationService } from '../../../../core/services/share/notification.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
+import { AuthStateService } from '@core/services/auth/auth-state.service';
+import { AuthService } from '@core/services/auth/auth.service';
+import { NotificationService } from '@core/services/share/notification.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { InputComponent, FormButtonComponent, PasswordVisibilityToggleComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css',
 })
 export class LoginComponent {
   private readonly fb = inject(FormBuilder);
@@ -24,8 +24,8 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
 
-  readonly showPassword = signal(false);
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal<string | null>(null);
 
@@ -33,18 +33,6 @@ export class LoginComponent {
     username: ['', Validators.required],
     password: ['', Validators.required],
   });
-
-  get username() {
-    return this.form.controls.username;
-  }
-
-  get password() {
-    return this.form.controls.password;
-  }
-
-  togglePassword(): void {
-    this.showPassword.update((value) => !value);
-  }
 
   submit(): void {
     if (this.isSubmitting()) {
@@ -61,27 +49,26 @@ export class LoginComponent {
     const { username, password } = this.form.getRawValue();
 
     this.isSubmitting.set(true);
-
     this.authService
-      .login({
-        username: username.trim(),
-        password,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .login(
+        {
+          username: username.trim(),
+          password,
+        },
       )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           if (!response.status || response.code !== 200 || !response.payload?.token || !response.payload?.user) {
-            this.notificationService.error('Invalid login response received from the server.');
+            this.errorMessage.set('Invalid login response received from the server.');
             return;
           }
 
           const sessionCreated = this.authState.setSession(response.payload);
 
           if (!sessionCreated) {
-            this.notificationService.error('Unable to establish a valid session.');
+            this.errorMessage.set('Unable to establish a valid session.');
             return;
           }
 

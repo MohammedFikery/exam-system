@@ -1,0 +1,5 @@
+
+.dashboard-content > router-outlet + :is(app-diplomas, app-exams) {
+  display: block;
+  min-width: 0;
+}

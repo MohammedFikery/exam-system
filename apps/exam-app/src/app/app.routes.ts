@@ -1,14 +1,20 @@
-import { Routes } from "@angular/router";
+import type { Routes } from '@angular/router';
+
+import { authGuard } from '@core/guards/auth.guard';
 
 export const appRoutes: Routes = [
   {
-    path: "auth",
-    loadChildren: () =>
-      import("./features/auth/auth.routes").then((m) => m.AUTH_ROUTES),
+    path: 'auth',
+    loadChildren: () => import('@auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
   {
-    path: "",
-    pathMatch: "full",
-    redirectTo: "auth/login",
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadChildren: () => import('@dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
+  },
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'dashboard',
   },
 ];

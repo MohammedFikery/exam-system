@@ -1,30 +1,20 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { NotificationService } from '../../../../core/services/share/notification.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
-
-function passwordsMatch(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('password')?.value;
-  const confirmPassword = control.get('confirmPassword')?.value;
-
-  if (!password || !confirmPassword) {
-    return null;
-  }
-
-  return password === confirmPassword ? null : { passwordMismatch: true };
-}
+import { passwordsMatch } from '@auth/passwords-match.validator';
+import { AuthService } from '@core/services/auth/auth.service';
+import { NotificationService } from '@core/services/share/notification.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { InputComponent, FormButtonComponent, PasswordVisibilityToggleComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, LoadingButtonComponent],
+  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './reset-password.component.html',
-  styleUrl: './reset-password.component.css',
 })
 export class ResetPasswordComponent {
   private readonly fb = inject(FormBuilder);
@@ -33,10 +23,10 @@ export class ResetPasswordComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
 
-  readonly showPassword = signal(false);
-  readonly showConfirmPassword = signal(false);
   readonly isSubmitting = signal(false);
+  readonly errorMessage = signal<string | null>(null);
 
   readonly form = this.fb.nonNullable.group(
     {
@@ -48,22 +38,12 @@ export class ResetPasswordComponent {
     },
   );
 
-  get password() {
-    return this.form.controls.password;
-  }
-
-  get confirmPassword() {
-    return this.form.controls.confirmPassword;
-  }
-
-  get hasPasswordMismatch(): boolean {
-    return this.form.hasError('passwordMismatch') && (this.confirmPassword.touched || this.confirmPassword.dirty);
-  }
-
   submit(): void {
     if (this.isSubmitting()) {
       return;
     }
+
+    this.errorMessage.set(null);
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -73,25 +53,24 @@ export class ResetPasswordComponent {
     const token = this.route.snapshot.queryParamMap.get('token');
 
     if (!token) {
-      this.notificationService.error('Invalid or missing password reset token.');
+      this.errorMessage.set('Invalid or missing password reset token.');
       return;
     }
 
     const { password, confirmPassword } = this.form.getRawValue();
 
     this.isSubmitting.set(true);
-
     this.authService
-      .resetPassword({
-        token,
-        newPassword: password,
-        confirmPassword,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .resetPassword(
+        {
+          token,
+          newPassword: password,
+          confirmPassword,
+        },
       )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.notificationService.success(response.message);
 

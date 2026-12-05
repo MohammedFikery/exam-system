@@ -1,0 +1,25 @@
+<nav class="bg-surface px-4 py-4 font-mono text-sm" aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-2">
+    @for (item of items(); track $index; let last = $last; let first = $first) {
+      <li class="flex items-center gap-2">
+        @if (!first) {
+          <span class="text-text-muted" aria-hidden="true">/</span>
+        }
+
+        @if (last) {
+          <span class="text-primary" aria-current="page">
+            {{ item.label }}
+          </span>
+        } @else if (item.route) {
+          <a [routerLink]="item.route" class="text-text-muted hover:text-primary transition-colors">
+            {{ item.label }}
+          </a>
+        } @else {
+          <span class="text-text-muted">
+            {{ item.label }}
+          </span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

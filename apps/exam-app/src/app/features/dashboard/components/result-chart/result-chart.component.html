@@ -1,0 +1,10 @@
+<div class="flex h-full min-h-64 flex-col items-center justify-center gap-6 border border-primary/25 bg-sidebar-background p-6 font-mono text-sm">
+  <svg viewBox="0 0 120 120" class="w-full max-w-52" role="img" [attr.aria-label]="correct() + ' correct, ' + incorrect() + ' incorrect'">
+    <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="22" class="text-red-500" />
+    <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="22" pathLength="100" [attr.stroke-dasharray]="percentage() + ' 100'" transform="rotate(-90 60 60)" class="text-emerald-500" />
+  </svg>
+  <div class="space-y-2">
+    <p class="flex items-center gap-2"><span class="size-4 bg-emerald-500"></span>Correct: {{ correct() }}</p>
+    <p class="flex items-center gap-2"><span class="size-4 bg-red-500"></span>Incorrect: {{ incorrect() }}</p>
+  </div>
+</div>

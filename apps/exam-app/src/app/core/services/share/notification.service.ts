@@ -1,4 +1,5 @@
 import { inject, Injectable } from '@angular/core';
+
 import { ToastrService } from 'ngx-toastr';
 
 @Injectable({ providedIn: 'root' })
@@ -15,9 +16,5 @@ export class NotificationService {
 
   warning(message: string): void {
     this.toastr.warning(message);
-  }
-
-  info(message: string): void {
-    this.toastr.info(message);
   }
 }

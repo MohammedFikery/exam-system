@@ -1,21 +1,20 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { NotificationService } from '../../../../core/services/share/notification.service';
-import { RegistrationStateService } from '../../../../core/services/auth/registration-state.service';
-import { IconComponent } from '../../../../shared/components/icon/icon.component';
-import { RegistrationStepsComponent } from '../../components/registration-steps.component';
-import { LoadingButtonComponent } from '../../../../shared/components/loading-button/loading-button.component';
+import { RegistrationStepsComponent } from '@auth/components/registration-steps.component';
+import { AuthService } from '@core/services/auth/auth.service';
+import { RegistrationStateService } from '@core/services/auth/registration-state.service';
+import { NotificationService } from '@core/services/share/notification.service';
+import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
+import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-verify-otp',
-  imports: [RouterLink, IconComponent, RegistrationStepsComponent, LoadingButtonComponent],
+  imports: [RouterLink, IconComponent, RegistrationStepsComponent, FormButtonComponent, InputComponent],
   templateUrl: './verify-otp.component.html',
-  styleUrl: './verify-otp.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VerifyOtpComponent {
   private readonly authService = inject(AuthService);
@@ -23,10 +22,11 @@ export class VerifyOtpComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly handleRequestError = injectRequestErrorHandler();
   private readonly notificationService = inject(NotificationService);
 
   readonly digits = signal<string[]>(Array(6).fill(''));
-  readonly errorMessage = signal<string | null>(null);
+  readonly error = signal<{ field: 'code' | 'email'; message: string } | null>(null);
   readonly isSubmitting = signal(false);
   readonly isResending = signal(false);
 
@@ -91,38 +91,34 @@ export class VerifyOtpComponent {
     }
 
     if (!/^\d{6}$/.test(this.code)) {
-      this.errorMessage.set('Please enter the 6-digit verification code.');
+      this.error.set({ field: 'code', message: 'Please enter the 6-digit verification code.' });
       return;
     }
 
     const email = this.getEmail();
 
     if (!email) {
-      this.errorMessage.set('Email address is missing. Please restart registration.');
+      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
       return;
     }
 
-    this.errorMessage.set(null);
+    this.error.set(null);
     this.isSubmitting.set(true);
-
     this.authService
-      .confirmEmailVerification({
-        email,
-        code: this.code,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isSubmitting.set(false)),
+      .confirmEmailVerification(
+        {
+          email,
+          code: this.code,
+        },
       )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.registrationState.markEmailVerified(email);
           this.notificationService.success(response.message);
 
           void this.router.navigate(['/auth/personal-details']);
-        },
-        error: () => {
-          // HTTP errors are handled by the global ErrorInterceptor.
         },
       });
   }
@@ -135,20 +131,17 @@ export class VerifyOtpComponent {
     const email = this.getEmail();
 
     if (!email) {
-      this.errorMessage.set('Email address is missing. Please restart registration.');
+      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
       return;
     }
 
-    this.errorMessage.set(null);
+    this.error.set(null);
     this.isResending.set(true);
-
     this.authService
       .sendEmailVerification({ email })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.isResending.set(false)),
-      )
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isResending.set(false)))
       .subscribe({
+        error: this.handleRequestError,
         next: (response) => {
           this.registrationState.setEmail(email);
           this.registrationState.verifiedEmail.set(null);
@@ -168,7 +161,7 @@ export class VerifyOtpComponent {
     const nextDigits = Array.from({ length: 6 }, (_, index) => numericValue[index] ?? '');
 
     this.digits.set(nextDigits);
-    this.errorMessage.set(null);
+    this.error.set(null);
 
     const inputs = document.querySelectorAll<HTMLInputElement>('[data-otp-container] input');
 
@@ -179,7 +172,7 @@ export class VerifyOtpComponent {
   private updateDigit(index: number, value: string): void {
     this.digits.update((digits) => digits.map((digit, currentIndex) => (currentIndex === index ? value : digit)));
 
-    this.errorMessage.set(null);
+    this.error.set(null);
   }
 
   private focusDigit(input: HTMLInputElement, index: number): void {

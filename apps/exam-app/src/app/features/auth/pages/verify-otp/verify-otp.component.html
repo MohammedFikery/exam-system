@@ -10,25 +10,27 @@
   <form class="mt-8" (submit)="$event.preventDefault(); verify()">
     <div data-otp-container class="flex w-full justify-between gap-2 sm:gap-3">
       @for (digit of digits(); track $index; let index = $index) {
-        <input
+        <app-input
           type="text"
-          inputmode="numeric"
+          inputMode="numeric"
           autocomplete="one-time-code"
-          maxlength="1"
-          [value]="digit"
-          [attr.aria-label]="'Verification digit ' + (index + 1)"
-          [disabled]="isSubmitting() || isResending()"
+          [maxLength]="1"
+          [inputValue]="digit"
+          [ariaLabel]="'Verification digit ' + (index + 1)"
+          [invalid]="error()?.field === 'code' && !digit ? true : null"
+          [describedBy]="error()?.field === 'code' && !digit ? 'verification-code-error' : null"
+          [inputDisabled]="isSubmitting() || isResending()"
           (input)="onInput($event, index)"
           (keydown)="onKeyDown($event, index)"
           (paste)="onPaste($event)"
-          class="border-border-default text-text-primary focus:border-primary focus:ring-primary/15 h-14 min-w-0 flex-1 border bg-transparent text-center text-xl font-semibold outline-none transition-colors focus:ring-2 sm:h-16"
+          inputClass="border-border-default text-text-primary focus:border-primary focus:ring-primary/15 h-14 min-w-0 flex-1 border bg-transparent text-center text-xl font-semibold outline-none transition-colors focus:ring-2 sm:h-16"
         />
       }
     </div>
 
-    @if (errorMessage()) {
-      <p class="mt-3 text-sm text-red-600" role="alert">
-        {{ errorMessage() }}
+    @if (error(); as verificationError) {
+      <p id="verification-code-error" class="mt-3 text-sm text-red-600" role="alert">
+        {{ verificationError.message }}
       </p>
     }
 
@@ -41,15 +43,15 @@
         [disabled]="isResending() || isSubmitting()"
         class="text-primary cursor-pointer font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {{ isResending() ? 'Sending...' : 'Resend OTP' }}
+        Resend OTP
       </button>
     </p>
 
     <div class="mt-8">
-      <app-loading-button type="submit" variant="outline" [loading]="isSubmitting()" loadingText="Verifying...">
+      <app-form-button type="submit" variant="outline">
         Verify Code
         <app-icon name="ArrowRight" [size]="20" />
-      </app-loading-button>
+      </app-form-button>
     </div>
   </form>
 
