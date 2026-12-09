@@ -1,0 +1,26 @@
+<nav
+  [attr.aria-label]="ariaLabel()"
+  class="flex gap-2"
+  [class.flex-col]="orientation() === 'vertical'"
+  [class.flex-row]="orientation() === 'horizontal'"
+  [class.overflow-x-auto]="orientation() === 'horizontal'"
+>
+  @for (item of items(); track item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="bg-sidebar-background"
+      #active="routerLinkActive"
+      [routerLinkActiveOptions]="{ exact: item.exact ?? true }"
+      ariaCurrentWhenActive="page"
+      [class.text-primary]="active.isActive"
+      [class.text-text-muted]="!active.isActive"
+      class="hover:bg-sidebar-background focus-visible:outline-primary flex shrink-0 items-center gap-3 px-4 py-3 font-mono transition-colors focus-visible:outline-2"
+    >
+      @if (item.icon; as icon) {
+        <app-icon [name]="icon" [size]="24" [strokeWidth]="1.5" aria-hidden="true" />
+      }
+
+      <span>{{ item.label }}</span>
+    </a>
+  }
+</nav>

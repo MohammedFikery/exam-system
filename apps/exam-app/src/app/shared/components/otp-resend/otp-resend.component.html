@@ -1,0 +1,21 @@
+<div class="text-text-muted text-center text-sm">
+  @if (isCountingDown()) {
+    <p role="timer" aria-live="off">
+      You can request another code in:
+      <span class="tabular-nums"> {{ remainingSeconds() }}s </span>
+    </p>
+  } @else {
+    <p>
+      Didn't receive the code?
+
+      <button
+        type="button"
+        class="text-primary cursor-pointer font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+        [disabled]="!canResend()"
+        (click)="requestResend()"
+      >
+        Resend OTP
+      </button>
+    </p>
+  }
+</div>

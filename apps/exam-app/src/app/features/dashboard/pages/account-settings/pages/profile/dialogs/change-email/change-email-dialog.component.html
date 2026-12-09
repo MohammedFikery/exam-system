@@ -1,0 +1,123 @@
+<app-dialog [showCloseButton]="!isSubmitting() && !isResending()">
+  <div class="flex flex-col gap-6 px-3 pt-4 pb-8" [attr.aria-busy]="isSubmitting() || isResending()">
+    <!-- Step indicator -->
+    <app-step-indicator [totalSteps]="2" [currentStep]="currentStep()" />
+
+    <!-- Dialog title -->
+    <h2 class="text-text-primary text-2xl font-bold">Change Email</h2>
+
+    @switch (currentStep()) {
+      @case (1) {
+        <!-- Step 1: Enter new email -->
+        <h3 class="text-primary text-xl font-semibold">Enter your new email</h3>
+
+        <form [formGroup]="emailForm" (ngSubmit)="next()" novalidate>
+          <app-input
+            inputId="new-email"
+            label="Email"
+            type="email"
+            formControlName="email"
+            placeholder="user@example.com"
+            autocomplete="email"
+            compact
+            [errorMessages]="{
+              required: 'Email is required.',
+              email: 'Please enter a valid email address.',
+            }"
+          />
+        </form>
+      }
+
+      @case (2) {
+        <!-- Step 2: Verify OTP -->
+        <h3 class="text-primary text-xl font-semibold">Verify OTP</h3>
+
+        <!-- Verification email -->
+        <div class="text-text-muted text-sm">
+          <p>Please enter the 6-digit code we have sent to:</p>
+
+          <p class="mt-1 wrap-anywhere">
+            <span class="text-text-primary font-medium"> {{ newEmail() }}. </span>
+
+            <button
+              type="button"
+              class="text-primary ml-1 cursor-pointer font-medium underline disabled:cursor-not-allowed disabled:opacity-60"
+              [disabled]="isSubmitting() || isResending()"
+              (click)="editEmail()"
+            >
+              Edit
+            </button>
+          </p>
+        </div>
+
+        <!-- OTP verification form -->
+        <form
+          [formGroup]="otpForm"
+          (ngSubmit)="verifyCode()"
+          class="mx-auto mt-4 flex w-full max-w-84 flex-col gap-6"
+          novalidate
+        >
+          <app-otp-input
+            formControlName="code"
+            [length]="6"
+            [invalid]="code.touched && code.invalid"
+            [describedBy]="code.touched && code.invalid ? 'change-email-otp-error' : null"
+            compact
+          />
+
+          @if (code.touched && code.invalid) {
+            <p id="change-email-otp-error" class="text-center text-sm text-red-600" role="alert">
+              Please enter the 6-digit verification code.
+            </p>
+          }
+
+          <!-- Resend OTP countdown -->
+          <app-otp-resend
+            [duration]="60"
+            [disabled]="isSubmitting() || isResending()"
+            (resend)="resendCode()"
+          />
+
+          @if (isResending()) {
+            <p class="text-text-muted text-center text-sm" role="status">Resending verification code...</p>
+          }
+        </form>
+      }
+    }
+
+    <!-- Request error -->
+    @if (errorMessage(); as error) {
+      <p class="border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
+        {{ error }}
+      </p>
+    }
+  </div>
+
+  <!-- Dialog footer -->
+  <div dialog-actions>
+    @switch (currentStep()) {
+      @case (1) {
+        <app-form-button type="button" variant="primary" [disabled]="isSubmitting()" (click)="next()">
+          <span>
+            {{ isSubmitting() ? 'Sending...' : 'Next' }}
+          </span>
+
+          @if (!isSubmitting()) {
+            <app-icon name="ArrowRight" [size]="16" aria-hidden="true" />
+          }
+        </app-form-button>
+      }
+
+      @case (2) {
+        <app-form-button
+          type="button"
+          variant="primary"
+          [disabled]="isSubmitting() || isResending()"
+          (click)="verifyCode()"
+        >
+          {{ isSubmitting() ? 'Verifying...' : 'Verify Code' }}
+        </app-form-button>
+      }
+    }
+  </div>
+</app-dialog>

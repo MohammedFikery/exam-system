@@ -1,0 +1,34 @@
+<div class="bg-surface relative flex min-h-0 flex-1 flex-col">
+  <!-- Dialog header -->
+  @if (title(); as dialogTitle) {
+    <header class="border-border-default shrink-0 border-b py-4 pr-14 pl-6">
+      <h2 mat-dialog-title class="text-text-primary m-0! p-0! text-xl font-semibold">
+        {{ dialogTitle }}
+      </h2>
+    </header>
+  }
+
+  <!-- Close button -->
+  @if (showCloseButton()) {
+    <button
+      type="button"
+      aria-label="Close dialog"
+      class="text-text-muted hover:text-text-primary absolute top-2 right-2 z-10 flex size-8 cursor-pointer items-center justify-center"
+      (click)="close()"
+    >
+      <app-icon name="X" [size]="16" aria-hidden="true" />
+    </button>
+  }
+
+  <!-- Dialog content -->
+  <div class="min-h-0 flex-1 overflow-y-auto p-6">
+    <ng-content />
+  </div>
+
+  <!-- Dialog footer -->
+  @if (showFooter()) {
+    <footer class="border-border-default bg-dashboard-background shrink-0 border-t p-6">
+      <ng-content select="[dialog-actions]" />
+    </footer>
+  }
+</div>
