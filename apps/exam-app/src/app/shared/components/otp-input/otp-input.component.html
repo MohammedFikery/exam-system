@@ -1,0 +1,29 @@
+<div
+  role="group"
+  aria-label="Verification code"
+  class="flex w-full items-center justify-between gap-2 sm:gap-3"
+  (focusout)="onFocusOut($event)"
+>
+  @for (digit of digits(); track $index; let index = $index) {
+    <app-input
+      #otpDigit
+      class="min-w-0 flex-1"
+      type="text"
+      inputMode="numeric"
+      [autocomplete]="index === 0 ? 'one-time-code' : 'off'"
+      [maxLength]="length()"
+      [inputValue]="digit"
+      [inputDisabled]="disabled()"
+      [ariaLabel]="'Verification digit ' + (index + 1)"
+      [invalid]="invalid() && !digit ? true : null"
+      [describedBy]="describedBy()"
+      [inputClass]="
+        'border-border-default text-text-primary focus:border-primary focus:ring-primary/15 min-w-0 w-full border bg-transparent text-center text-xl font-semibold outline-none transition-colors focus:ring-2 ' +
+        (compact() ? 'h-12' : 'h-14 sm:h-16')
+      "
+      (input)="onInput($event, index)"
+      (keydown)="onKeyDown($event, index)"
+      (paste)="onPaste($event, index)"
+    />
+  }
+</div>

@@ -1,8 +1,4 @@
-export type {
-  DiplomaDto,
-  ExamDto,
-  QuestionDto,
-} from './models/api-contracts.model';
+export type { DiplomaDto, ExamDto, QuestionDto } from './models/api-contracts.model';
 export type {
   DiplomaGetAllQuery,
   DiplomaGetAllResponse,

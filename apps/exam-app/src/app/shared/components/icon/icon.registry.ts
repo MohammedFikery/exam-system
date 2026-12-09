@@ -21,6 +21,9 @@ import {
   LucideChevronDown,
   LucideCircleHelp,
   LucideTimer,
+  LucideCircleAlert,
+  LucideTriangleAlert,
+  LucidePencilLine,
 } from '@lucide/angular';
 
 export const APP_ICONS = {
@@ -46,6 +49,9 @@ export const APP_ICONS = {
   ChevronDown: LucideChevronDown,
   CircleHelp: LucideCircleHelp,
   Timer: LucideTimer,
+  CircleAlert: LucideCircleAlert,
+  TriangleAlert: LucideTriangleAlert,
+  PencilLine: LucidePencilLine,
 } as const;
 
 export type AppIconName = keyof typeof APP_ICONS;
