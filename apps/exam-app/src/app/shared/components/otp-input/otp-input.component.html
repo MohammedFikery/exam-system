@@ -1,6 +1,6 @@
 <div
   role="group"
-  aria-label="Verification code"
+  dir="ltr" [attr.aria-label]="'code' | translate"
   class="flex w-full items-center justify-between gap-2 sm:gap-3"
   (focusout)="onFocusOut($event)"
 >
@@ -14,7 +14,7 @@
       [maxLength]="length()"
       [inputValue]="digit"
       [inputDisabled]="disabled()"
-      [ariaLabel]="'Verification digit ' + (index + 1)"
+      [ariaLabel]="'digit' | translate: {index: index + 1}"
       [invalid]="invalid() && !digit ? true : null"
       [describedBy]="describedBy()"
       [inputClass]="

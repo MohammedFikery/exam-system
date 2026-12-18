@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   booleanAttribute,
   Component,
@@ -15,7 +16,7 @@ import { InputComponent } from '../input/input.component';
 
 @Component({
   selector: 'app-otp-input',
-  imports: [InputComponent],
+  imports: [TranslatePipe, InputComponent],
   templateUrl: './otp-input.component.html',
   providers: [
     {

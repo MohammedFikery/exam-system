@@ -1,10 +1,11 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input } from '@angular/core';
 
 import { IconComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-registration-steps',
-  imports: [IconComponent],
+  imports: [TranslatePipe, IconComponent],
   templateUrl: './registration-steps.component.html',
 })
 export class RegistrationStepsComponent {

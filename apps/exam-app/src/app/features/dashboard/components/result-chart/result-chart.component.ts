@@ -1,6 +1,8 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, input } from '@angular/core';
 
 @Component({
+  imports: [TranslatePipe],
   selector: 'app-result-chart',
   templateUrl: './result-chart.component.html',
   host: { class: 'block' },

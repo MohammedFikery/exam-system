@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject } from '@angular/core';
 
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -9,7 +10,7 @@ import type { DeleteConfirmationData } from './interfaces/delete-confirmation-da
 
 @Component({
   selector: 'app-delete-confirmation-dialog',
-  imports: [DialogComponent, FormButtonComponent, IconComponent],
+  imports: [TranslatePipe, DialogComponent, FormButtonComponent, IconComponent],
   templateUrl: './delete-confirmation-dialog.component.html',
 })
 export class DeleteConfirmationDialogComponent {

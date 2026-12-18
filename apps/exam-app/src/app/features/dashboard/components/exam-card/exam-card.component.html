@@ -9,11 +9,11 @@
       <div class="flex flex-wrap items-center gap-y-1 text-sm sm:text-base">
         <span class="inline-flex items-center gap-2 border-e border-primary/20 pe-2">
           <app-icon name="CircleHelp" [size]="18" aria-hidden="true" />
-          {{ exam().questionCount }} Questions
+          {{ 'questions' | translate: {count: exam().questionCount} }}
         </span>
         <span class="inline-flex items-center gap-2 ps-2">
           <app-icon name="Timer" [size]="18" aria-hidden="true" />
-          {{ exam().durationMinutes }} minutes
+          {{ 'minutes' | translate: {count: exam().durationMinutes} }}
         </span>
       </div>
     </div>
@@ -27,15 +27,15 @@
         }
         @if (hasMoreDescription()) {
           <button type="button" class="ms-1 cursor-pointer whitespace-nowrap font-semibold text-text-primary hover:underline" [attr.aria-expanded]="expanded()" (click)="toggleDescription()">
-            {{ expanded() ? 'See Less' : 'See More' }}
+            {{ (expanded() ? 'less' : 'more') | translate }}
           </button>
         }
       </p>
     }
 
     <button type="button" class="inline-flex cursor-pointer items-center gap-3 self-end bg-primary px-5 py-2 text-sm text-white hover:bg-primary-hover" (click)="start.emit()">
-      START
-      <app-icon name="ArrowRight" [size]="18" aria-hidden="true" />
+      {{ 'start' | translate }}
+      <app-icon class="rtl:rotate-180" name="ArrowRight" [size]="18" aria-hidden="true" />
     </button>
   </div>
 </article>

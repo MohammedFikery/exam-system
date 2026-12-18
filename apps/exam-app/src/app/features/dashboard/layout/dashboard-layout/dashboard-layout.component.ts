@@ -1,3 +1,4 @@
+import { DisplayControlsComponent } from '@shared/components/display-controls/display-controls.component';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -13,7 +14,7 @@ import { UserProfileMenuComponent } from '@shared/components/user-profile-menu/u
 
 @Component({
   selector: 'app-dashboard-layout',
-  imports: [RouterOutlet, SidebarComponent, UserProfileMenuComponent, BreadcrumbComponent],
+  imports: [DisplayControlsComponent, RouterOutlet, SidebarComponent, UserProfileMenuComponent, BreadcrumbComponent],
   templateUrl: './dashboard-layout.component.html',
   host: {
     class: 'flex h-dvh flex-col overflow-hidden bg-dashboard-background lg:flex-row',
@@ -33,12 +34,12 @@ export class DashboardLayoutComponent {
 
   readonly navigationItems: readonly SidebarNavItem[] = [
     {
-      label: 'Diplomas',
+      label: 'diplomas',
       icon: 'GraduationCap',
       route: '/dashboard/diplomas',
     },
     {
-      label: 'Account Settings',
+      label: 'settings',
       icon: 'UserRound',
       route: '/dashboard/account-settings',
     },

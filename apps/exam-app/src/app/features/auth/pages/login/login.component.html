@@ -1,14 +1,14 @@
 <section class="w-full">
-  <h1 class="text-text-primary mb-8 text-3xl font-bold tracking-tight">Login</h1>
+  <h1 class="text-text-primary mb-8 text-3xl font-bold tracking-tight">{{ 'login' | translate }}</h1>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <!-- Username -->
     <div class="mb-5">
       <app-input
         inputId="username"
-        label="Username"
+        [label]="'username' | translate"
         compact
-        [errorMessages]="{ required: 'Your username is required' }"
+        [errorMessages]="{ required: ('requiredUser' | translate) }"
         type="text"
         formControlName="username"
         placeholder="user123"
@@ -20,9 +20,9 @@
     <div>
       <app-input
         inputId="password"
-        label="Password"
+        [label]="'password' | translate"
         compact
-        [errorMessages]="{ required: 'Your password is required' }"
+        [errorMessages]="{ required: ('requiredPass' | translate) }"
         formControlName="password"
         [type]="passwordToggle.inputType()"
         placeholder="********"
@@ -34,23 +34,23 @@
 
     <!-- Forgot password -->
     <div class="mt-3 flex justify-end">
-      <a routerLink="/auth/forgot-password" class="text-primary text-xs font-medium hover:underline"> Forgot your password? </a>
+      <a routerLink="/auth/forgot-password" class="text-primary text-xs font-medium hover:underline"> {{ 'forgotLink' | translate }} </a>
     </div>
 
     <!-- API error -->
     @if (errorMessage()) {
       <div class="mt-8 flex min-h-10 items-center justify-center border border-red-500 bg-red-50 px-4 py-2 text-center text-xs text-red-600" role="alert">
-        {{ errorMessage() }}
+        {{ errorMessage() | translate }}
       </div>
     }
     <div class="mt-10">
-      <app-form-button type="submit" variant="primary"> Login </app-form-button>
+      <app-form-button type="submit" variant="primary"> {{ 'login' | translate }} </app-form-button>
     </div>
   </form>
 
   <!-- Registration link -->
   <p class="text-text-muted mt-9 text-center text-xs">
-    Don't have an account?
-    <a routerLink="/auth/register" class="text-primary font-semibold hover:underline"> Create yours </a>
+    {{ 'noAccount' | translate }}
+    <a routerLink="/auth/register" class="text-primary font-semibold hover:underline"> {{ 'signUp' | translate }} </a>
   </p>
 </section>

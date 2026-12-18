@@ -1,12 +1,12 @@
 <div class="text-text-muted text-center text-sm">
   @if (isCountingDown()) {
     <p role="timer" aria-live="off">
-      You can request another code in:
-      <span class="tabular-nums"> {{ remainingSeconds() }}s </span>
+      {{ 'countdown' | translate }}
+      <span class="tabular-nums"> {{ 'seconds' | translate: {count: remainingSeconds()} }} </span>
     </p>
   } @else {
     <p>
-      Didn't receive the code?
+      {{ 'noCode' | translate }}
 
       <button
         type="button"
@@ -14,7 +14,7 @@
         [disabled]="!canResend()"
         (click)="requestResend()"
       >
-        Resend OTP
+        {{ 'resend' | translate }}
       </button>
     </p>
   }

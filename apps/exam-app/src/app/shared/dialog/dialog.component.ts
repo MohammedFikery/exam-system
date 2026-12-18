@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { booleanAttribute, Component, inject, input } from '@angular/core';
 
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -6,7 +7,7 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-dialog',
-  imports: [MatDialogModule, IconComponent],
+  imports: [TranslatePipe, MatDialogModule, IconComponent],
   templateUrl: './dialog.component.html',
   host: {
     class: 'flex min-h-0 flex-1 flex-col',

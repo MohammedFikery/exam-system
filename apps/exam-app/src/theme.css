@@ -80,7 +80,7 @@
   --color-text-muted: var(--color-gray-500);
 
   /* Surface colors */
-  --color-surface: var(--color-white);
+  --color-surface: var(--app-surface, #fff);
   --color-border-default: var(--color-gray-300);
 
   /* Dashboard surfaces */
@@ -96,4 +96,64 @@
     var(--color-blue-100) 52%,
     var(--color-blue-50) 100%
   );
+}
+
+html.dark {
+  color-scheme: dark;
+  --app-surface: #172235;
+  --color-gray-50: #0b1220;
+  --color-gray-100: #202d42;
+  --color-gray-200: #293951;
+  --color-gray-300: #536681;
+  --color-gray-400: #9baec7;
+  --color-gray-500: #b2c2d9;
+  --color-gray-700: #d5dfed;
+  --color-gray-800: #f1f5fb;
+  --color-blue-50: #111e33;
+  --color-blue-100: #233c62;
+  --color-blue-600: #85baff;
+  --color-blue-700: #a9ceff;
+  --color-red-50: #401f2c;
+  --color-red-100: #552635;
+  --color-red-200: #974158;
+  --color-red-500: #fa7887;
+  --color-red-600: #ff9ca6;
+  --color-emerald-50: #103933;
+  --color-emerald-600: #53dfb1;
+  --color-green-50: #11382e;
+  --color-green-200: #27785f;
+  --color-green-700: #79e6bb;
+}
+
+body {
+  background: var(--app-surface, #fff);
+  color: var(--color-gray-800);
+}
+
+html.dark :is(.bg-primary, .bg-red-600),
+html.dark .bg-primary > .text-white {
+  color: #091426;
+}
+
+html.dark .diploma-caption {
+  background-color: rgb(10 30 63 / 90%);
+}
+
+body .mat-mdc-menu-panel,
+body .mat-mdc-dialog-surface {
+  background-color: var(--app-surface, #fff);
+  color: var(--color-gray-800);
+}
+
+body .mat-mdc-menu-item {
+  color: var(--color-gray-800);
+}
+
+body .mat-mdc-menu-item:is(:hover, :focus-visible) {
+  background-color: var(--color-blue-100);
+}
+
+html[lang="ar"] .font-mono {
+  font-family: Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
 }

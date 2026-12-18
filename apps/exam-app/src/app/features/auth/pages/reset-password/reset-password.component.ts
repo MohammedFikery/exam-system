@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,7 +14,7 @@ import { InputComponent, FormButtonComponent, PasswordVisibilityToggleComponent 
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './reset-password.component.html',
 })
 export class ResetPasswordComponent {
@@ -53,7 +54,7 @@ export class ResetPasswordComponent {
     const token = this.route.snapshot.queryParamMap.get('token');
 
     if (!token) {
-      this.errorMessage.set('Invalid or missing password reset token.');
+      this.errorMessage.set('invalidReset');
       return;
     }
 
@@ -71,8 +72,8 @@ export class ResetPasswordComponent {
       .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         error: this.handleRequestError,
-        next: (response) => {
-          this.notificationService.success(response.message);
+        next: () => {
+          this.notificationService.success('changed');
 
           this.form.reset();
 

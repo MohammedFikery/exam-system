@@ -24,6 +24,7 @@
   <ng-content select="[input-prefix]" />
   <input
     [attr.id]="inputId()"
+    [attr.dir]="type() === 'email' || type() === 'tel' ? 'ltr' : null"
     [type]="type()"
     [value]="inputValue() ?? value() ?? ''"
     [placeholder]="placeholder()"

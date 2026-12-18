@@ -18,7 +18,7 @@ export class PageHeaderComponent {
 
   readonly showBackButton = input(false);
   readonly backDisabled = input(false);
-  readonly backAriaLabel = input('Go back');
+  readonly backAriaLabel = input('goBack');
 
   readonly back = output<void>();
 }

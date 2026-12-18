@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -24,6 +25,7 @@ type ChangeEmailStep = 1 | 2;
 @Component({
   selector: 'app-change-email-dialog',
   imports: [
+    TranslatePipe,
     ReactiveFormsModule,
     DialogComponent,
     InputComponent,
@@ -90,7 +92,7 @@ export class ChangeEmailDialogComponent {
     const currentEmail = this.authState.user()?.email;
 
     if (newEmail.toLowerCase() === currentEmail?.toLowerCase()) {
-      this.errorMessage.set('Please enter an email address different from your current email.');
+      this.errorMessage.set('sameEmail');
 
       return;
     }
@@ -128,7 +130,7 @@ export class ChangeEmailDialogComponent {
           this.currentStep.set(2);
         },
         error: () => {
-          this.errorMessage.set('Unable to send the verification code. Please try again.');
+          this.errorMessage.set('sendFailed');
         },
       });
   }
@@ -193,7 +195,7 @@ export class ChangeEmailDialogComponent {
           this.dialogRef.close(true);
         },
         error: () => {
-          this.errorMessage.set('Unable to verify the code. Please check the code and try again.');
+          this.errorMessage.set('codeFailed');
         },
       });
   }
@@ -239,7 +241,7 @@ export class ChangeEmailDialogComponent {
           this.otpResend()?.restart();
         },
         error: () => {
-          this.errorMessage.set('Unable to resend the verification code. Please try again.');
+          this.errorMessage.set('resendFailed');
         },
       });
   }

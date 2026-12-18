@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,6 +21,7 @@ import { IconComponent, FormButtonComponent, OtpInputComponent, OtpResendCompone
 @Component({
   selector: 'app-verify-otp',
   imports: [
+    TranslatePipe,
     ReactiveFormsModule,
     RouterLink,
     IconComponent,
@@ -70,7 +72,7 @@ export class VerifyOtpComponent {
     const email = this.getEmail();
 
     if (!email) {
-      this.error.set('Email address is missing. Please restart registration.');
+      this.error.set('missingEmail');
       return;
     }
 
@@ -93,10 +95,10 @@ export class VerifyOtpComponent {
       )
       .subscribe({
         error: this.handleRequestError,
-        next: (response) => {
+        next: () => {
           this.registrationState.markEmailVerified(email);
 
-          this.notificationService.success(response.message);
+          this.notificationService.success('verified');
 
           void this.router.navigate(['/auth/personal-details']);
         },
@@ -111,7 +113,7 @@ export class VerifyOtpComponent {
     const email = this.getEmail();
 
     if (!email) {
-      this.error.set('Email address is missing. Please restart registration.');
+      this.error.set('missingEmail');
       return;
     }
 
@@ -130,14 +132,14 @@ export class VerifyOtpComponent {
       )
       .subscribe({
         error: this.handleRequestError,
-        next: (response) => {
+        next: () => {
           this.registrationState.setEmail(email);
           this.registrationState.verifiedEmail.set(null);
 
           this.form.reset();
           this.otpResend()?.restart();
 
-          this.notificationService.success(response.message);
+          this.notificationService.success('resent');
         },
       });
   }

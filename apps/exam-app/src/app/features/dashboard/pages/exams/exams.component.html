@@ -1,5 +1,5 @@
 <section class="flex h-full min-h-0 flex-col gap-6 p-6">
-  <app-page-header [title]="(diploma()?.title ?? 'Diploma') + ' Exams'" icon="BookOpenCheck" [showBackButton]="true" (back)="goBack()" class="shrink-0" />
+  <app-page-header [title]="'exams' | translate: {title: diploma()?.title ?? ('diploma' | translate)}" icon="BookOpenCheck" [showBackButton]="true" (back)="goBack()" class="shrink-0" />
 
   <div #listViewport class="min-h-0 flex-1 overflow-y-auto">
     <div class="flex flex-col" [class.min-h-full]="hasMore() && !hasError()">
@@ -10,7 +10,7 @@
       </div>
 
       @if (!hasError() && !exams().length && !hasMore()) {
-        <p class="text-text-muted text-center">No exams available.</p>
+        <p class="text-text-muted text-center">{{ 'emptyExams' | translate }}</p>
       }
 
       @if (hasMore()) {

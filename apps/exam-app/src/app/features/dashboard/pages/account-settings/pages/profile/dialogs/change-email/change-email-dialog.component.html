@@ -4,25 +4,25 @@
     <app-step-indicator [totalSteps]="2" [currentStep]="currentStep()" />
 
     <!-- Dialog title -->
-    <h2 class="text-text-primary text-2xl font-bold">Change Email</h2>
+    <h2 class="text-text-primary text-2xl font-bold">{{ 'changeEmail' | translate }}</h2>
 
     @switch (currentStep()) {
       @case (1) {
         <!-- Step 1: Enter new email -->
-        <h3 class="text-primary text-xl font-semibold">Enter your new email</h3>
+        <h3 class="text-primary text-xl font-semibold">{{ 'enterEmail' | translate }}</h3>
 
         <form [formGroup]="emailForm" (ngSubmit)="next()" novalidate>
           <app-input
             inputId="new-email"
-            label="Email"
+            [label]="'email' | translate"
             type="email"
             formControlName="email"
             placeholder="user@example.com"
             autocomplete="email"
             compact
             [errorMessages]="{
-              required: 'Email is required.',
-              email: 'Please enter a valid email address.',
+              required: ('requiredEmail' | translate),
+              email: ('invalidEmail' | translate),
             }"
           />
         </form>
@@ -30,22 +30,22 @@
 
       @case (2) {
         <!-- Step 2: Verify OTP -->
-        <h3 class="text-primary text-xl font-semibold">Verify OTP</h3>
+        <h3 class="text-primary text-xl font-semibold">{{ 'verifyOtp' | translate }}</h3>
 
         <!-- Verification email -->
         <div class="text-text-muted text-sm">
-          <p>Please enter the 6-digit code we have sent to:</p>
+          <p>{{ 'codeSent' | translate }}</p>
 
           <p class="mt-1 wrap-anywhere">
             <span class="text-text-primary font-medium"> {{ newEmail() }}. </span>
 
             <button
               type="button"
-              class="text-primary ml-1 cursor-pointer font-medium underline disabled:cursor-not-allowed disabled:opacity-60"
+              class="text-primary ms-1 cursor-pointer font-medium underline disabled:cursor-not-allowed disabled:opacity-60"
               [disabled]="isSubmitting() || isResending()"
               (click)="editEmail()"
             >
-              Edit
+              {{ 'edit' | translate }}
             </button>
           </p>
         </div>
@@ -67,7 +67,7 @@
 
           @if (code.touched && code.invalid) {
             <p id="change-email-otp-error" class="text-center text-sm text-red-600" role="alert">
-              Please enter the 6-digit verification code.
+              {{ 'requiredCode' | translate }}
             </p>
           }
 
@@ -79,7 +79,7 @@
           />
 
           @if (isResending()) {
-            <p class="text-text-muted text-center text-sm" role="status">Resending verification code...</p>
+            <p class="text-text-muted text-center text-sm" role="status">{{ 'resending' | translate }}</p>
           }
         </form>
       }
@@ -88,7 +88,7 @@
     <!-- Request error -->
     @if (errorMessage(); as error) {
       <p class="border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
-        {{ error }}
+        {{ error | translate }}
       </p>
     }
   </div>
@@ -99,11 +99,11 @@
       @case (1) {
         <app-form-button type="button" variant="primary" [disabled]="isSubmitting()" (click)="next()">
           <span>
-            {{ isSubmitting() ? 'Sending...' : 'Next' }}
+            {{ (isSubmitting() ? 'sending' : 'next') | translate }}
           </span>
 
           @if (!isSubmitting()) {
-            <app-icon name="ArrowRight" [size]="16" aria-hidden="true" />
+            <app-icon class="rtl:rotate-180" name="ArrowRight" [size]="16" aria-hidden="true" />
           }
         </app-form-button>
       }
@@ -115,7 +115,7 @@
           [disabled]="isSubmitting() || isResending()"
           (click)="verifyCode()"
         >
-          {{ isSubmitting() ? 'Verifying...' : 'Verify Code' }}
+          {{ (isSubmitting() ? 'verifying' : 'verify') | translate }}
         </app-form-button>
       }
     }

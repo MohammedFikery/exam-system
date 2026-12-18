@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -5,7 +6,7 @@ import type { BreadcrumbItem } from '@shared/interfaces/breadcrumb-item.interfac
 
 @Component({
   selector: 'app-breadcrumb',
-  imports: [RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './breadcrumb.component.html',
 })
 export class BreadcrumbComponent {

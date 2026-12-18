@@ -1,4 +1,4 @@
-<nav class="bg-surface px-4 py-4 font-mono text-sm" aria-label="Breadcrumb">
+<nav class="bg-surface px-4 py-4 font-mono text-sm" [attr.aria-label]="'crumb' | translate">
   <ol class="flex flex-wrap items-center gap-2">
     @for (item of items(); track $index; let last = $last; let first = $first) {
       <li class="flex items-center gap-2">
@@ -8,15 +8,15 @@
 
         @if (last) {
           <span class="text-primary" aria-current="page">
-            {{ item.label }}
+            {{ item.label | translate }}
           </span>
         } @else if (item.route) {
           <a [routerLink]="item.route" class="text-text-muted hover:text-primary transition-colors">
-            {{ item.label }}
+            {{ item.label | translate }}
           </a>
         } @else {
           <span class="text-text-muted">
-            {{ item.label }}
+            {{ item.label | translate }}
           </span>
         }
       </li>

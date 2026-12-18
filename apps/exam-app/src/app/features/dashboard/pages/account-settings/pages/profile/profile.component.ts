@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, DestroyRef, inject, signal, type OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -18,7 +19,7 @@ import { ChangeEmailDialogComponent } from './dialogs/change-email/change-email-
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, InputComponent, FormButtonComponent, IconComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, InputComponent, FormButtonComponent, IconComponent],
   templateUrl: './profile.component.html',
   host: {
     class: 'block w-full',
@@ -93,7 +94,7 @@ export class ProfileComponent implements OnInit {
           this.isProfileLoaded.set(true);
         },
         error: () => {
-          this.errorMessage.set('Unable to load your profile. Please try again.');
+          this.errorMessage.set('profileFailed');
         },
       });
   }
@@ -110,7 +111,7 @@ export class ProfileComponent implements OnInit {
     if (this.form.invalid || !firstName.trim() || !lastName.trim()) {
       this.form.markAllAsTouched();
 
-      this.errorMessage.set('Please enter valid profile information.');
+      this.errorMessage.set('invalidProfile');
 
       return;
     }
@@ -150,10 +151,10 @@ export class ProfileComponent implements OnInit {
 
           this.patchProfile(user);
 
-          this.successMessage.set('Your profile has been updated successfully.');
+          this.successMessage.set('updated');
         },
         error: () => {
-          this.errorMessage.set('Unable to update your profile. Please try again.');
+          this.errorMessage.set('updateFailed');
         },
       });
   }
@@ -174,7 +175,7 @@ export class ProfileComponent implements OnInit {
     this.form.disable({ emitEvent: false });
 
     this.dialog
-      .confirmDelete('Are you sure you want to delete your account?')
+      .confirmDelete('deleteQuestion')
       .pipe(
         filter((confirmed) => confirmed && this.authState.getValidToken() === token),
         switchMap(() => this.userService.deleteAccount()),
@@ -197,7 +198,7 @@ export class ProfileComponent implements OnInit {
           });
         },
         error: () => {
-          this.errorMessage.set('Unable to delete your account. Please try again.');
+          this.errorMessage.set('deleteFailed');
         },
       });
   }
@@ -220,7 +221,7 @@ export class ProfileComponent implements OnInit {
     this.dialog
       .open(ChangeEmailDialogComponent, {
         size: 'md',
-        ariaLabel: 'Change Email',
+        ariaLabel: 'changeEmail',
       })
       .afterClosed()
       .pipe(
@@ -274,7 +275,7 @@ export class ProfileComponent implements OnInit {
       return false;
     }
 
-    this.errorMessage.set('Your session has changed. Please reload the page.');
+    this.errorMessage.set('sessionChanged');
 
     return false;
   }

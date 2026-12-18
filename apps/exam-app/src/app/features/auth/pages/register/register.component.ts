@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,7 +19,7 @@ import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, IconComponent, RouterLink, FormButtonComponent, InputComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, IconComponent, RouterLink, FormButtonComponent, InputComponent],
   templateUrl: './register.component.html',
 })
 export class RegisterComponent {

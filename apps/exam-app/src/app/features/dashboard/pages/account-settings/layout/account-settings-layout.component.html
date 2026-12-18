@@ -1,6 +1,6 @@
 <section class="flex h-full min-h-0 flex-col gap-6 p-6">
   <app-page-header
-    title="Account Settings"
+    [title]="'settings' | translate"
     icon="UserRound"
     [showBackButton]="true"
     (back)="goBack()"
@@ -9,12 +9,12 @@
 
   <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row">
     <aside class="bg-surface flex w-full shrink-0 flex-col gap-6 p-6 md:w-[27.5%]">
-      <app-route-tabs [items]="tabs" ariaLabel="Account settings" orientation="vertical" />
+      <app-route-tabs [items]="tabs" [ariaLabel]="'settingsNav' | translate" orientation="vertical" />
 
       <app-form-button type="button" variant="danger" align="start" class="mt-auto" (click)="logout()">
         <app-icon name="LogOut" [size]="24" [strokeWidth]="1.5" aria-hidden="true" />
 
-        <span>Logout</span>
+        <span>{{ 'logout' | translate }}</span>
       </app-form-button>
     </aside>
 

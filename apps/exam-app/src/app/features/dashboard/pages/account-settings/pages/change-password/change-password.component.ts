@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -17,6 +18,7 @@ import {
 @Component({
   selector: 'app-change-password',
   imports: [
+    TranslatePipe,
     ReactiveFormsModule,
     InputComponent,
     PasswordVisibilityToggleComponent,
@@ -80,13 +82,13 @@ export class ChangePasswordComponent {
         }),
       )
       .subscribe({
-        next: (response) => {
+        next: () => {
           this.form.reset();
 
-          this.successMessage.set(response?.message || 'Password changed successfully.');
+          this.successMessage.set('changed');
         },
         error: () => {
-          this.errorMessage.set('Unable to change your password. Please try again.');
+          this.errorMessage.set('changeFailed');
         },
       });
   }

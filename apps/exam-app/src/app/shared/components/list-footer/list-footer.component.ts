@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, input, output } from '@angular/core';
 
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -6,7 +7,7 @@ type ListFooterState = 'error' | 'more' | 'end';
 
 @Component({
   selector: 'app-list-footer',
-  imports: [IconComponent],
+  imports: [TranslatePipe, IconComponent],
   templateUrl: './list-footer.component.html',
   host: {
     class: 'block',

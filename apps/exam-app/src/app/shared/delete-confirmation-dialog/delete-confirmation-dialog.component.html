@@ -9,17 +9,17 @@
 
     <!-- Confirmation message -->
     <h2 class="mt-9 text-lg font-medium text-red-600">
-      {{ data.message }}
+      {{ data.message | translate }}
     </h2>
 
     <!-- Warning description -->
-    <p class="text-text-muted mt-2 text-sm">This action is permanent and cannot be undone.</p>
+    <p class="text-text-muted mt-2 text-sm">{{ 'permanent' | translate }}</p>
   </div>
 
   <!-- Dialog actions -->
   <div dialog-actions class="mx-auto grid w-full max-w-md grid-cols-2 gap-3">
-    <app-form-button type="button" variant="secondary" (click)="cancel()"> Cancel </app-form-button>
+    <app-form-button type="button" variant="secondary" (click)="cancel()"> {{ 'cancel' | translate }} </app-form-button>
 
-    <app-form-button type="button" variant="danger-solid" (click)="confirm()"> Yes, delete </app-form-button>
+    <app-form-button type="button" variant="danger-solid" (click)="confirm()"> {{ 'yesDelete' | translate }} </app-form-button>
   </div>
 </app-dialog>

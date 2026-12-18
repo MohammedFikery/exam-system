@@ -1,7 +1,7 @@
 <div
   class="flex w-full items-center px-2 py-2"
   role="group"
-  [attr.aria-label]="'Step ' + currentStep() + ' of ' + totalSteps()"
+  [attr.aria-label]="'step' | translate: {step: currentStep(), total: totalSteps()}"
 >
   @for (step of steps(); track step; let last = $last) {
     <span

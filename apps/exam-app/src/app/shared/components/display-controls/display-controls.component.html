@@ -1,0 +1,31 @@
+@let themeLabel = (preferences.isDark() ? 'light' : 'dark') | translate;
+<button
+  type="button"
+  class="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-sidebar-background"
+  [attr.aria-label]="themeLabel"
+  [title]="themeLabel"
+  (click)="preferences.toggleTheme()"
+>
+  <app-icon [name]="preferences.isDark() ? 'Sun' : 'Moon'" [size]="20" aria-hidden="true" />
+</button>
+<button
+  type="button"
+  class="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-sidebar-background"
+  [attr.aria-label]="'language' | translate"
+  [title]="'language' | translate"
+  [matMenuTriggerFor]="languageMenu"
+>
+  <app-icon name="Languages" [size]="20" aria-hidden="true" />
+</button>
+<mat-menu #languageMenu="matMenu">
+  @for (code of languages; track code) {
+    <button mat-menu-item type="button" (click)="preferences.selectLanguage(code)">
+      <span class="flex items-center justify-between gap-4">
+        <span [attr.lang]="code">{{ code === 'ar' ? 'العربية' : 'English' }}</span>
+        @if (preferences.language() === code) {
+          <app-icon name="Check" [size]="16" aria-hidden="true" />
+        }
+      </span>
+    </button>
+  }
+</mat-menu>

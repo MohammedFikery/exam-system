@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 
@@ -10,7 +11,7 @@ import { FormButtonComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-account-settings-layout',
-  imports: [PageHeaderComponent, RouteTabsComponent, IconComponent, FormButtonComponent, RouterOutlet],
+  imports: [TranslatePipe, PageHeaderComponent, RouteTabsComponent, IconComponent, FormButtonComponent, RouterOutlet],
   templateUrl: './account-settings-layout.component.html',
   host: {
     class: 'block h-full min-h-0',
@@ -22,13 +23,13 @@ export class AccountSettingsLayoutComponent {
 
   protected readonly tabs: readonly RouteTabItem[] = [
     {
-      label: 'Profile',
+      label: 'profile',
       route: '/dashboard/account-settings',
       icon: 'UserRound',
       exact: true,
     },
     {
-      label: 'Change Password',
+      label: 'changePassword',
       route: '/dashboard/account-settings/change-password',
       icon: 'Lock',
       exact: true,

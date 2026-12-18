@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,7 +12,7 @@ import { FormButtonComponent, IconComponent, InputComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, IconComponent, InputComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, FormButtonComponent, IconComponent, InputComponent],
   templateUrl: './forgot-password.component.html',
 })
 export class ForgotPasswordComponent {

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   booleanAttribute,
   Component,
@@ -16,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timer, takeWhile, map, type Subscription } from 'rxjs';
 
 @Component({
+  imports: [TranslatePipe],
   selector: 'app-otp-resend',
   templateUrl: './otp-resend.component.html',
   host: {

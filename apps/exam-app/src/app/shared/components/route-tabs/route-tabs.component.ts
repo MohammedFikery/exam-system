@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -6,7 +7,7 @@ import type { RouteTabItem } from '@shared/interfaces/route-tab-item.interface';
 
 @Component({
   selector: 'app-route-tabs',
-  imports: [RouterLink, RouterLinkActive, IconComponent],
+  imports: [TranslatePipe, RouterLink, RouterLinkActive, IconComponent],
   templateUrl: './route-tabs.component.html',
   host: {
     class: 'block w-full',

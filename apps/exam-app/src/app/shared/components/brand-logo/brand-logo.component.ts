@@ -1,10 +1,11 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input } from '@angular/core';
 
 import { IconComponent } from '@shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-brand-logo',
-  imports: [IconComponent],
+  imports: [TranslatePipe, IconComponent],
   templateUrl: './brand-logo.component.html',
   host: {
     class: 'flex flex-col items-start gap-3',
@@ -13,5 +14,5 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 export class BrandLogoComponent {
   readonly showCompanyLogo = input(false);
   readonly companyLogoSrc = input<string | null>(null);
-  readonly title = input('Exam App');
+  readonly title = input('brand');
 }

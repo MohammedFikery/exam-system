@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { inject, Injectable } from '@angular/core';
 import type { ComponentType } from '@angular/cdk/portal';
 
@@ -15,6 +16,7 @@ import type { DialogOptions } from './interfaces/dialog-options.interface';
   providedIn: 'root',
 })
 export class AppDialogService {
+  private readonly translate = inject(TranslateService);
   private readonly dialog = inject(MatDialog);
 
   open<T, D = unknown, R = unknown>(
@@ -27,7 +29,8 @@ export class AppDialogService {
     return this.dialog.open<T, D, R>(component, {
       data: options.data,
       width: isFullScreen ? DIALOG_WIDTHS.full : (options.width ?? DIALOG_WIDTHS[size]),
-      ariaLabel: options.ariaLabel,
+      ariaLabel: options.ariaLabel ? this.translate.instant(options.ariaLabel) : undefined,
+      direction: this.translate.currentLang() === 'ar' ? 'rtl' : 'ltr',
       backdropClass: 'app-dialog-backdrop',
       maxWidth: isFullScreen ? '100vw' : 'calc(100vw - 32px)',
 
@@ -49,7 +52,7 @@ export class AppDialogService {
       {
         size: 'md',
         width: '560px',
-        ariaLabel: 'Delete confirmation',
+        ariaLabel: 'deleteTitle',
         data: { message },
       },
     )

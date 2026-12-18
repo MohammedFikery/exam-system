@@ -1,4 +1,7 @@
 import {
+  LucideSun,
+  LucideMoon,
+  LucideLanguages,
   LucideGraduationCap,
   LucideBookOpen,
   LucideClipboardCheck,
@@ -27,6 +30,9 @@ import {
 } from '@lucide/angular';
 
 export const APP_ICONS = {
+  Sun: LucideSun,
+  Moon: LucideMoon,
+  Languages: LucideLanguages,
   GraduationCap: LucideGraduationCap,
   BookOpen: LucideBookOpen,
   ClipboardCheck: LucideClipboardCheck,
