@@ -4,6 +4,7 @@ export type { ForgotPasswordRequest } from './interfaces/forgot-password-request
 export type { LoginApiResponse } from './interfaces/login-api-response.interface';
 export type { LoginRequest } from './interfaces/login-request.interface';
 export type { LoginResponse } from './interfaces/login-response.interface';
+export type { PersonalDetails } from './interfaces/personal-details.interface';
 export type { RegisterRequest } from './interfaces/register-request.interface';
 export type { RegisterResponse } from './interfaces/register-response.interface';
 export type { RegisteredUser } from './interfaces/registered-user.interface';

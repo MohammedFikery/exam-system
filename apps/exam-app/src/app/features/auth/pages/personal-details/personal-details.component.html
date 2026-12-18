@@ -50,7 +50,10 @@
     <div>
       <app-input inputId="phone" label="Phone Number" type="tel" formControlName="phone" placeholder="Phone number" autocomplete="tel-national">
         <span input-label-end class="text-text-muted text-sm font-normal">(Optional)</span>
-        <span input-prefix class="text-text-muted border-border-default border-r px-3">+20</span>
+        <span input-prefix class="text-text-muted border-border-default flex shrink-0 items-center gap-2 border-r px-3">
+          <img src="images/flags/eg.svg" alt="Egypt" class="h-4 w-6 object-cover" />
+          <span>+20</span>
+        </span>
       </app-input>
     </div>
 

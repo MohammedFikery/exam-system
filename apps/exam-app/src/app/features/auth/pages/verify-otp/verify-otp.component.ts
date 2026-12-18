@@ -1,22 +1,37 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
+
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { finalize } from 'rxjs';
 
 import { RegistrationStepsComponent } from '@auth/components/registration-steps.component';
+
 import { AuthService } from '@core/services/auth/auth.service';
 import { RegistrationStateService } from '@core/services/auth/registration-state.service';
 import { NotificationService } from '@core/services/share/notification.service';
 import { injectRequestErrorHandler } from '@core/utils/request-error-handler.util';
-import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
+
+import { IconComponent, FormButtonComponent, OtpInputComponent, OtpResendComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-verify-otp',
-  imports: [RouterLink, IconComponent, RegistrationStepsComponent, FormButtonComponent, InputComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    IconComponent,
+    RegistrationStepsComponent,
+    FormButtonComponent,
+    OtpInputComponent,
+    OtpResendComponent,
+  ],
   templateUrl: './verify-otp.component.html',
 })
 export class VerifyOtpComponent {
+  private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly registrationState = inject(RegistrationStateService);
   private readonly route = inject(ActivatedRoute);
@@ -25,97 +40,62 @@ export class VerifyOtpComponent {
   private readonly handleRequestError = injectRequestErrorHandler();
   private readonly notificationService = inject(NotificationService);
 
-  readonly digits = signal<string[]>(Array(6).fill(''));
-  readonly error = signal<{ field: 'code' | 'email'; message: string } | null>(null);
-  readonly isSubmitting = signal(false);
-  readonly isResending = signal(false);
+  private readonly otpResend = viewChild(OtpResendComponent);
 
-  get code(): string {
-    return this.digits().join('');
+  protected readonly isSubmitting = signal(false);
+  protected readonly isResending = signal(false);
+
+  protected readonly error = signal<string | null>(null);
+
+  protected readonly form = this.fb.nonNullable.group({
+    code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
+  });
+
+  protected get code() {
+    return this.form.controls.code;
   }
 
-  onInput(event: Event, index: number): void {
-    const input = event.target as HTMLInputElement;
-    const numericValue = input.value.replace(/\D/g, '');
-
-    if (numericValue.length > 1) {
-      this.setCode(numericValue);
-      return;
-    }
-
-    const value = numericValue.slice(-1);
-
-    this.updateDigit(index, value);
-    input.value = value;
-
-    if (value && index < 5) {
-      this.focusDigit(input, index + 1);
-    }
-  }
-
-  onKeyDown(event: KeyboardEvent, index: number): void {
-    const input = event.target as HTMLInputElement;
-
-    if (event.key === 'Backspace' && !input.value && index > 0) {
-      event.preventDefault();
-      this.updateDigit(index - 1, '');
-      this.focusDigit(input, index - 1);
-    }
-
-    if (event.key === 'ArrowLeft' && index > 0) {
-      event.preventDefault();
-      this.focusDigit(input, index - 1);
-    }
-
-    if (event.key === 'ArrowRight' && index < 5) {
-      event.preventDefault();
-      this.focusDigit(input, index + 1);
-    }
-  }
-
-  onPaste(event: ClipboardEvent): void {
-    const pasted = event.clipboardData?.getData('text') ?? '';
-    const value = pasted.trim();
-
-    if (!/^\d{6}$/.test(value)) {
-      return;
-    }
-
-    event.preventDefault();
-    this.setCode(value);
-  }
-
-  verify(): void {
+  protected verify(): void {
     if (this.isSubmitting() || this.isResending()) {
       return;
     }
 
-    if (!/^\d{6}$/.test(this.code)) {
-      this.error.set({ field: 'code', message: 'Please enter the 6-digit verification code.' });
+    this.error.set(null);
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
 
     const email = this.getEmail();
 
     if (!email) {
-      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
+      this.error.set('Email address is missing. Please restart registration.');
       return;
     }
 
-    this.error.set(null);
+    const request = {
+      email,
+      code: this.code.value,
+    };
+
     this.isSubmitting.set(true);
+    this.form.disable();
+
     this.authService
-      .confirmEmailVerification(
-        {
-          email,
-          code: this.code,
-        },
+      .confirmEmailVerification(request)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.isSubmitting.set(false);
+          this.form.enable();
+        }),
       )
-      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         error: this.handleRequestError,
         next: (response) => {
           this.registrationState.markEmailVerified(email);
+
           this.notificationService.success(response.message);
 
           void this.router.navigate(['/auth/personal-details']);
@@ -123,7 +103,7 @@ export class VerifyOtpComponent {
       });
   }
 
-  resendCode(): void {
+  protected resendCode(): void {
     if (this.isResending() || this.isSubmitting()) {
       return;
     }
@@ -131,21 +111,31 @@ export class VerifyOtpComponent {
     const email = this.getEmail();
 
     if (!email) {
-      this.error.set({ field: 'email', message: 'Email address is missing. Please restart registration.' });
+      this.error.set('Email address is missing. Please restart registration.');
       return;
     }
 
     this.error.set(null);
     this.isResending.set(true);
+    this.form.disable();
+
     this.authService
       .sendEmailVerification({ email })
-      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isResending.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.isResending.set(false);
+          this.form.enable();
+        }),
+      )
       .subscribe({
         error: this.handleRequestError,
         next: (response) => {
           this.registrationState.setEmail(email);
           this.registrationState.verifiedEmail.set(null);
-          this.digits.set(Array(6).fill(''));
+
+          this.form.reset();
+          this.otpResend()?.restart();
 
           this.notificationService.success(response.message);
         },
@@ -154,32 +144,5 @@ export class VerifyOtpComponent {
 
   private getEmail(): string {
     return this.route.snapshot.queryParamMap.get('email')?.trim() || this.registrationState.email() || '';
-  }
-
-  private setCode(value: string): void {
-    const numericValue = value.replace(/\D/g, '').slice(0, 6);
-    const nextDigits = Array.from({ length: 6 }, (_, index) => numericValue[index] ?? '');
-
-    this.digits.set(nextDigits);
-    this.error.set(null);
-
-    const inputs = document.querySelectorAll<HTMLInputElement>('[data-otp-container] input');
-
-    const focusIndex = Math.min(numericValue.length, 5);
-    inputs[focusIndex]?.focus();
-  }
-
-  private updateDigit(index: number, value: string): void {
-    this.digits.update((digits) => digits.map((digit, currentIndex) => (currentIndex === index ? value : digit)));
-
-    this.error.set(null);
-  }
-
-  private focusDigit(input: HTMLInputElement, index: number): void {
-    const container = input.closest('[data-otp-container]');
-    const inputs = container?.querySelectorAll<HTMLInputElement>('input');
-
-    inputs?.[index]?.focus();
-    inputs?.[index]?.select();
   }
 }

@@ -1,0 +1,19 @@
+<div
+  class="flex w-full items-center px-2 py-2"
+  role="group"
+  [attr.aria-label]="'Step ' + currentStep() + ' of ' + totalSteps()"
+>
+  @for (step of steps(); track step; let last = $last) {
+    <span
+      class="border-primary size-3 shrink-0 rotate-45 border"
+      [class.bg-primary]="step <= currentStep()"
+      [class.ring-4]="step === currentStep()"
+      [class.ring-primary/15]="step === currentStep()"
+      aria-hidden="true"
+    ></span>
+
+    @if (!last) {
+      <span class="border-primary flex-1 border-t border-dashed" aria-hidden="true"></span>
+    }
+  }
+</div>

@@ -20,7 +20,6 @@ import { IconComponent, InputComponent, FormButtonComponent } from '@shared/ui';
   standalone: true,
   imports: [ReactiveFormsModule, IconComponent, RouterLink, FormButtonComponent, InputComponent],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.css',
 })
 export class RegisterComponent {
   private readonly authService = inject(AuthService);

@@ -1,0 +1,136 @@
+@if (isLoading()) {
+  <div class="flex min-h-48 items-center justify-center" role="status" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <span
+        class="border-primary/20 border-t-primary size-6 animate-spin rounded-full border-2"
+        aria-hidden="true"
+      ></span>
+
+      <span class="text-text-secondary text-sm"> Loading profile... </span>
+    </div>
+  </div>
+} @else if (!isProfileLoaded()) {
+  <div class="flex min-h-48 flex-col items-center justify-center gap-4">
+    <p class="text-center text-sm text-red-600" role="alert">
+      {{ errorMessage() }}
+    </p>
+
+    <div class="w-full max-w-48">
+      <app-form-button type="button" (click)="loadProfile()"> Try Again </app-form-button>
+    </div>
+  </div>
+} @else {
+  <form
+    [formGroup]="form"
+    (ngSubmit)="saveChanges()"
+    [attr.aria-busy]="isBusy()"
+    class="flex flex-col gap-4"
+    novalidate
+  >
+    <!-- Personal information -->
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <app-input
+        inputId="profile-first-name"
+        label="First name"
+        formControlName="firstName"
+        autocomplete="given-name"
+        compact
+        [errorMessages]="{
+          required: 'First name is required.',
+        }"
+      />
+
+      <app-input
+        inputId="profile-last-name"
+        label="Last name"
+        formControlName="lastName"
+        autocomplete="family-name"
+        compact
+        [errorMessages]="{
+          required: 'Last name is required.',
+        }"
+      />
+    </div>
+
+    <!-- Username -->
+    <app-input
+      inputId="profile-username"
+      label="Username"
+      formControlName="username"
+      autocomplete="username"
+      compact
+    />
+
+    <!-- Email address -->
+    <app-input
+      inputId="profile-email"
+      label="Email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      readonly
+      compact
+    >
+      <button
+        input-label-end
+        type="button"
+        class="text-primary inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="isBusy()"
+        (click)="changeEmail()"
+      >
+        <app-icon name="PencilLine" [size]="16" [strokeWidth]="1.5" aria-hidden="true" />
+
+        <span>Change</span>
+      </button>
+    </app-input>
+
+    <!-- Phone number -->
+    <app-input
+      inputId="profile-phone"
+      label="Phone"
+      type="tel"
+      formControlName="phone"
+      autocomplete="tel-national"
+      inputMode="tel"
+      [maxLength]="10"
+      compact
+      [errorMessages]="{
+        required: 'Phone number is required.',
+        pattern: 'Enter a valid Egyptian mobile number.',
+      }"
+    >
+      <div
+        input-prefix
+        class="border-border-default text-text-primary flex shrink-0 items-center gap-2 border-r px-3 text-sm"
+      >
+        <img src="images/flags/eg.svg" alt="Egypt" class="h-4 w-6 object-cover" />
+
+        <span>EG(+20)</span>
+      </div>
+    </app-input>
+
+    <!-- Operation feedback -->
+    @if (errorMessage(); as error) {
+      <p class="border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
+        {{ error }}
+      </p>
+    }
+
+    @if (successMessage(); as success) {
+      <p class="border border-green-200 bg-green-50 p-3 text-sm text-green-700" role="status">
+        {{ success }}
+      </p>
+    }
+
+    <!-- Profile actions -->
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <app-form-button type="button" variant="danger" [disabled]="isBusy()" (click)="deleteAccount()">
+        {{ isDeleting() ? 'Deleting...' : 'Delete My Account' }}
+      </app-form-button>
+
+      <app-form-button type="submit" [disabled]="isBusy() || form.pristine">
+        {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+      </app-form-button>
+    </div>
+  </form>
+}

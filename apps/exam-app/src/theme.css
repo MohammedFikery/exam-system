@@ -1,31 +1,99 @@
 @theme {
-  /* Brand colors */
-  --color-primary: #155dfc;
-  --color-primary-hover: #1048d4;
+  /* Figma color palette */
+  /* Red */
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #dc2626;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
 
-  /* Typography colors */
-  --color-text-primary: #202938;
-  --color-text-secondary: #303c4d;
-  --color-text-muted: #667085;
+  /* Blue */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bedbff;
+  --color-blue-300: #8ec5ff;
+  --color-blue-400: #50a2ff;
+  --color-blue-500: #2b7fff;
+  --color-blue-600: #155dfc;
+  --color-blue-700: #1447e6;
+  --color-blue-800: #193cb8;
+  --color-blue-900: #1c398e;
+  --color-blue-950: #162456;
 
-  /* Surface colors */
-  --color-surface: #ffffff;
-  --color-border-default: #d8dee8;
+  /* Emerald */
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d0fae5;
+  --color-emerald-200: #a4f4cf;
+  --color-emerald-300: #5ee9b5;
+  --color-emerald-400: #00d492;
+  --color-emerald-500: #00bc7d;
+  --color-emerald-600: #009966;
+  --color-emerald-700: #007a55;
+  --color-emerald-800: #006045;
+  --color-emerald-900: #004f3b;
+  --color-emerald-950: #002c22;
 
-  /* Authentication gradient */
-  --color-auth-gradient-start: #f3f8ff;
-  --color-auth-gradient-middle: #d1e5ff;
-  --color-auth-gradient-end: #f1f7ff;
+  /* Yellow */
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #422006;
 
-  /* Dashboard surfaces */
-  --color-dashboard-background: #f6f7f8;
-  --color-sidebar-background: #eff6ff;
-  --color-sidebar-active-background: #dbeafe;
+  /* Gray */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
 
   /* Dashboard dimensions */
   --spacing-sidebar: 25%;
 }
 
+@theme inline {
+  /* Brand colors */
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+
+  /* Typography colors */
+  --color-text-primary: var(--color-gray-800);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-muted: var(--color-gray-500);
+
+  /* Surface colors */
+  --color-surface: var(--color-white);
+  --color-border-default: var(--color-gray-300);
+
+  /* Dashboard surfaces */
+  --color-dashboard-background: var(--color-gray-50);
+  --color-sidebar-background: var(--color-blue-50);
+  --color-sidebar-active-background: var(--color-blue-100);
+}
+
 @utility bg-auth-gradient {
-  background-image: linear-gradient(125deg, var(--color-auth-gradient-start) 0%, var(--color-auth-gradient-middle) 52%, var(--color-auth-gradient-end) 100%);
+  background-image: linear-gradient(
+    125deg,
+    var(--color-blue-50) 0%,
+    var(--color-blue-100) 52%,
+    var(--color-blue-50) 100%
+  );
 }

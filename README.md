@@ -1,6 +1,6 @@
 ﻿# Exam System
 
-Exam System is an Angular application in an Nx workspace. Users can create an account, browse diplomas and their exams, take a timed quiz, and review the result returned by the API. This README records the current implementation and gives reviewers a path through the application.
+Exam System is an Angular application in an Nx workspace. Users can create and manage an account, browse diplomas and their exams, take a timed quiz, and review the result returned by the API.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npx nx serve exam-app --open
 
 The install flag accommodates peer-dependency resolution in the existing lockfile. Omit `--open` to start the development server without opening a browser.
 
-The application uses the API base URL in [environment.ts](apps/exam-app/src/environments/environment.ts). The accepted request and response shapes are documented in [openapi.json](openapi.json). Registration and password reset require access to the email address used in the flow.
+The application uses the API base URL in [environment.ts](apps/exam-app/src/environments/environment.ts). API request and response shapes are documented in [openapi.json](openapi.json). Registration, password reset, and changing the account email require access to the address used in the flow.
 
 ```sh
 npx nx build exam-app
@@ -32,6 +32,15 @@ The production build is written to `dist/apps/exam-app/browser`.
 - Register in four steps: submit an email address, verify the emailed OTP, enter personal details, and create a password. The OTP screen supports resending the code. Registration state carries the information between steps.
 - Reset a forgotten password through an email request, a confirmation screen, and a reset form that reads the token from the link.
 - Share form inputs, validation feedback, buttons, and the password visibility toggle across the authentication screens. Password and confirmation fields can be toggled independently.
+- Registration and email changes share a six-digit OTP input and a resend countdown. The personal details and profile forms display the Egyptian flag next to the phone prefix.
+
+### Account settings
+
+- Open **Account Settings** from the dashboard and switch between the **Profile** and **Change Password** tabs.
+- Load the profile from the API and edit the first name, last name, and Egyptian mobile number. The username is read-only, and the email has a dedicated change flow. Saved profile data updates the active session.
+- Change the email in a two-step dialog. Enter the new address, then verify the code sent to it. The dialog supports editing the address and resending the code.
+- Change the password by supplying the current password and entering and confirming a new password.
+- Confirm account deletion in a dialog. A successful deletion clears the session and returns the user to sign-in. The settings layout also provides a logout action.
 
 ### Dashboard and exam discovery
 
@@ -52,9 +61,9 @@ The production build is written to `dist/apps/exam-app/browser`.
 | Area                                                           | Responsibility                                                                      |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [features/auth](apps/exam-app/src/app/features/auth)           | Authentication routes, layouts, forms, registration steps, and API contracts        |
-| [features/dashboard](apps/exam-app/src/app/features/dashboard) | Dashboard layout, diploma and exam browsing, quiz, results, and API contracts       |
+| [features/dashboard](apps/exam-app/src/app/features/dashboard) | Dashboard layout, diploma and exam browsing, quiz, results, account settings, and API contracts |
 | [core](apps/exam-app/src/app/core)                             | Route guard, HTTP interceptors, endpoint constants, API services, and session state |
-| [shared](apps/exam-app/src/app/shared)                         | Reusable inputs, buttons, icons, password toggle, navigation, and infinite scroll   |
+| [shared](apps/exam-app/src/app/shared)                         | Reusable form controls, OTP input and resend, dialogs, navigation, and infinite scroll |
 | [theme.css](apps/exam-app/src/theme.css)                       | Shared Tailwind theme tokens                                                        |
 
 The root router lazy-loads the auth and dashboard features. Services use typed contracts and the shared endpoint definitions in [api-endpoints.ts](apps/exam-app/src/app/core/constants/api-endpoints.ts). The auth interceptor attaches the bearer token to protected requests to the configured API.
@@ -72,3 +81,5 @@ The loading interceptor owns the global spinner and keeps it visible while reque
 | `/dashboard/diplomas`                                    | Diploma cards, pagination, and navigation into a diploma         |
 | `/dashboard/diplomas/:diplomaId/exams`                   | Exam cards, description expansion, pagination, and quiz launch   |
 | `/dashboard/diplomas/:diplomaId/exams/:examId/questions` | Timed quiz, submission, results, and retry                       |
+| `/dashboard/account-settings`                            | View and edit the profile, change email, or delete the account   |
+| `/dashboard/account-settings/change-password`            | Change the password while signed in                               |

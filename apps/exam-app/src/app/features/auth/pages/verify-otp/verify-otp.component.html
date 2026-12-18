@@ -7,57 +7,49 @@
 
   <p class="text-text-muted mt-3 text-sm">Enter the 6-digit verification code sent to your email.</p>
 
-  <form class="mt-8" (submit)="$event.preventDefault(); verify()">
-    <div data-otp-container class="flex w-full justify-between gap-2 sm:gap-3">
-      @for (digit of digits(); track $index; let index = $index) {
-        <app-input
-          type="text"
-          inputMode="numeric"
-          autocomplete="one-time-code"
-          [maxLength]="1"
-          [inputValue]="digit"
-          [ariaLabel]="'Verification digit ' + (index + 1)"
-          [invalid]="error()?.field === 'code' && !digit ? true : null"
-          [describedBy]="error()?.field === 'code' && !digit ? 'verification-code-error' : null"
-          [inputDisabled]="isSubmitting() || isResending()"
-          (input)="onInput($event, index)"
-          (keydown)="onKeyDown($event, index)"
-          (paste)="onPaste($event)"
-          inputClass="border-border-default text-text-primary focus:border-primary focus:ring-primary/15 h-14 min-w-0 flex-1 border bg-transparent text-center text-xl font-semibold outline-none transition-colors focus:ring-2 sm:h-16"
-        />
-      }
-    </div>
+  <form [formGroup]="form" (ngSubmit)="verify()" class="mt-8" novalidate>
+    <app-otp-input
+      formControlName="code"
+      [length]="6"
+      [invalid]="code.touched && code.invalid"
+      [describedBy]="code.touched && code.invalid ? 'verification-code-error' : null"
+    />
 
-    @if (error(); as verificationError) {
+    @if (code.touched && code.invalid) {
       <p id="verification-code-error" class="mt-3 text-sm text-red-600" role="alert">
-        {{ verificationError.message }}
+        Please enter the 6-digit verification code.
       </p>
     }
 
-    <p class="text-text-muted mt-6 text-center text-sm">
-      Didn't receive the code?
+    @if (error(); as message) {
+      <p class="mt-3 text-sm text-red-600" role="alert">
+        {{ message }}
+      </p>
+    }
 
-      <button
-        type="button"
-        (click)="resendCode()"
-        [disabled]="isResending() || isSubmitting()"
-        class="text-primary cursor-pointer font-semibold hover:underline disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        Resend OTP
-      </button>
-    </p>
+    <app-otp-resend
+      class="mt-6"
+      [duration]="60"
+      [disabled]="isSubmitting() || isResending()"
+      (resend)="resendCode()"
+    />
 
     <div class="mt-8">
-      <app-form-button type="submit" variant="outline">
+      <app-form-button type="submit" variant="outline" [disabled]="isSubmitting() || isResending()">
         Verify Code
-        <app-icon name="ArrowRight" [size]="20" />
+
+        <app-icon name="ArrowRight" [size]="20" aria-hidden="true" />
       </app-form-button>
     </div>
   </form>
 
   <div class="mt-8 text-center">
-    <a routerLink="/auth/register" class="text-primary inline-flex items-center gap-2 text-sm font-semibold hover:underline">
-      <app-icon name="ArrowLeft" [size]="18" />
+    <a
+      routerLink="/auth/register"
+      class="text-primary inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+    >
+      <app-icon name="ArrowLeft" [size]="18" aria-hidden="true" />
+
       Edit email
     </a>
   </div>
