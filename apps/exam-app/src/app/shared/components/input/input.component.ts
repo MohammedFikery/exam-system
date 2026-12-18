@@ -105,7 +105,7 @@ export class InputComponent implements ControlValueAccessor, AfterViewInit {
       case 'invalid':
         return 'border-red-600 focus-within:ring-red-600/15';
       case 'valid':
-        return 'border-green-600 focus-within:ring-green-600/15';
+        return 'border-emerald-600 focus-within:ring-emerald-600/15';
       default:
         return 'border-border-default focus-within:border-primary focus-within:ring-primary/15';
     }

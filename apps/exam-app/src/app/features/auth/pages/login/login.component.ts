@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,7 +14,7 @@ import { InputComponent, FormButtonComponent, PasswordVisibilityToggleComponent 
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
@@ -61,18 +62,18 @@ export class LoginComponent {
         error: this.handleRequestError,
         next: (response) => {
           if (!response.status || response.code !== 200 || !response.payload?.token || !response.payload?.user) {
-            this.errorMessage.set('Invalid login response received from the server.');
+            this.errorMessage.set('invalidLogin');
             return;
           }
 
           const sessionCreated = this.authState.setSession(response.payload);
 
           if (!sessionCreated) {
-            this.errorMessage.set('Unable to establish a valid session.');
+            this.errorMessage.set('session');
             return;
           }
 
-          this.notificationService.success(`Welcome back, ${response.payload.user.username}!`);
+          this.notificationService.success('welcome', {name: response.payload.user.username});
 
           const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 

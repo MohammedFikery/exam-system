@@ -7,9 +7,12 @@
 </aside>
 
 <main class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-  @if (breadcrumbItems().length) {
-    <app-breadcrumb class="shrink-0" [items]="breadcrumbItems()" />
-  }
+  <header class="flex shrink-0 items-center justify-between bg-surface pe-4">
+    @if (breadcrumbItems().length) {
+      <app-breadcrumb class="min-w-0" [items]="breadcrumbItems()" />
+    }
+    <app-display-controls class="ms-auto py-1" />
+  </header>
 
   <div class="min-h-0 flex-1 overflow-y-auto [&>router-outlet+*]:block [&>router-outlet+*]:h-full">
     <router-outlet />

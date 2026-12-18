@@ -1,5 +1,24 @@
-
 .dashboard-content > router-outlet + :is(app-diplomas, app-exams) {
   display: block;
   min-width: 0;
+}
+.app-dialog-panel {
+  --mat-dialog-container-shape: 0px;
+
+  .mat-mdc-dialog-surface {
+    overflow: hidden;
+  }
+}
+
+.app-dialog-full {
+  .mat-mdc-dialog-component-host {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+}
+.app-dialog-backdrop {
+  background-color: rgb(0 0 0 / 50%);
+  backdrop-filter: blur(2px);
 }

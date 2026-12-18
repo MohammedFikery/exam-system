@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input, output } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 
@@ -5,7 +6,7 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-user-profile-menu',
-  imports: [MatMenuModule, IconComponent],
+  imports: [TranslatePipe, MatMenuModule, IconComponent],
   templateUrl: './user-profile-menu.component.html',
 
   host: {

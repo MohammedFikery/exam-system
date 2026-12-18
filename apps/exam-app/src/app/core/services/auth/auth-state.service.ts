@@ -1,6 +1,6 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 
-import type { LoginResponse } from '@auth/contracts';
+import type { LoginResponse, RegisteredUser } from '@auth/contracts';
 import type { AuthSession } from '@core/interfaces/auth-session.interface';
 
 @Injectable({ providedIn: 'root' })
@@ -23,7 +23,10 @@ export class AuthStateService {
     }
 
     const onStorageChange = (event: StorageEvent): void => {
-      if (event.storageArea !== window.localStorage || (event.key !== this.storageKey && event.key !== null)) {
+      if (
+        event.storageArea !== window.localStorage ||
+        (event.key !== this.storageKey && event.key !== null)
+      ) {
         return;
       }
 
@@ -48,15 +51,31 @@ export class AuthStateService {
       user: response.user,
     };
 
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(session));
+    return this.persistSession(session);
+  }
 
-      this._session.set(session);
-      return true;
-    } catch {
+  updateUser(user: RegisteredUser, expectedToken: string): boolean {
+    const session = this._session();
+
+    if (!session) {
+      return false;
+    }
+
+    if (session.user.id !== user.id || session.token !== expectedToken) {
+      return false;
+    }
+
+    if (!this.isTokenValid(session.token)) {
       this.clearSession();
       return false;
     }
+
+    const updatedSession: AuthSession = {
+      ...session,
+      user,
+    };
+
+    return this.persistSession(updatedSession);
   }
 
   getValidToken(): string | null {
@@ -81,6 +100,19 @@ export class AuthStateService {
       localStorage.removeItem(this.storageKey);
     } catch {
       // Storage may be unavailable.
+    }
+  }
+
+  private persistSession(session: AuthSession): boolean {
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(session));
+
+      this._session.set(session);
+
+      return true;
+    } catch {
+      this.clearSession();
+      return false;
     }
   }
 
@@ -123,7 +155,12 @@ export class AuthStateService {
       return false;
     }
 
-    return 'id' in value.user && typeof value.user.id === 'string' && 'username' in value.user && typeof value.user.username === 'string';
+    return (
+      'id' in value.user &&
+      typeof value.user.id === 'string' &&
+      'username' in value.user &&
+      typeof value.user.username === 'string'
+    );
   }
 
   private isTokenValid(token: string): boolean {
@@ -140,7 +177,13 @@ export class AuthStateService {
 
       const payload: unknown = JSON.parse(atob(padded));
 
-      if (!payload || typeof payload !== 'object' || !('exp' in payload) || typeof payload.exp !== 'number' || !Number.isFinite(payload.exp)) {
+      if (
+        !payload ||
+        typeof payload !== 'object' ||
+        !('exp' in payload) ||
+        typeof payload.exp !== 'number' ||
+        !Number.isFinite(payload.exp)
+      ) {
         return false;
       }
 

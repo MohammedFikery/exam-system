@@ -2,11 +2,11 @@
   <app-brand-logo [showCompanyLogo]="true" [companyLogoSrc]="companyLogoSrc()" />
 </header>
 
-<nav class="min-h-0 flex-1 overflow-y-auto" aria-label="Main navigation">
+<nav class="min-h-0 flex-1 overflow-y-auto" [attr.aria-label]="'mainNav' | translate">
   <ul class="flex flex-col gap-2">
     @for (item of navigationItems(); track item.route) {
       <li>
-        <app-sidebar-nav-item [label]="item.label" [icon]="item.icon" [route]="item.route" [exact]="item.exact ?? false" />
+        <app-sidebar-nav-item [label]="item.label | translate" [icon]="item.icon" [route]="item.route" [exact]="item.exact ?? false" />
       </li>
     }
   </ul>

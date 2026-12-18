@@ -1,4 +1,4 @@
-<nav class="mb-10 flex items-center justify-center gap-3" aria-label="Registration progress">
+<nav class="mb-10 flex items-center justify-center gap-3" [attr.aria-label]="'registration' | translate">
   @for (step of steps; track step) {
     @if (step > 1) {
       <span class="h-px w-8 sm:w-12" [class.bg-primary]="step <= currentStep()" [class.bg-border-default]="step > currentStep()" aria-hidden="true"></span>
@@ -10,7 +10,7 @@
       [class.bg-primary]="step < currentStep()"
       [class.border-border-default]="step > currentStep()"
       [attr.aria-current]="step === currentStep() ? 'step' : null"
-      [attr.aria-label]="'Step ' + step + ' of ' + totalSteps"
+      [attr.aria-label]="'step' | translate: {step, total: totalSteps}"
     >
       @if (step < currentStep()) {
         <span class="-rotate-45 text-white">

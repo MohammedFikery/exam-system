@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { booleanAttribute, Component, computed, input, signal } from '@angular/core';
 
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -5,7 +6,7 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 @Component({
   selector: 'app-password-visibility-toggle',
   exportAs: 'passwordVisibilityToggle',
-  imports: [IconComponent],
+  imports: [TranslatePipe, IconComponent],
   host: { class: 'flex h-full shrink-0' },
   template: `
     <button
@@ -13,7 +14,7 @@ import { IconComponent } from '@shared/components/icon/icon.component';
       class="text-text-muted hover:text-primary flex h-full cursor-pointer items-center justify-center transition-colors"
       [class.px-3]="compact()"
       [class.px-4]="!compact()"
-      [attr.aria-label]="visible() ? 'Hide password' : 'Show password'"
+      [attr.aria-label]="(visible() ? 'hide' : 'show') | translate"
       [attr.aria-pressed]="visible()"
       (click)="toggle()"
     >

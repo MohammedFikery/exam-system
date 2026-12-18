@@ -1,5 +1,12 @@
+import { provideTranslateService } from '@ngx-translate/core';
+import { DisplayPreferencesService } from '@core/i18n/display-preferences.service';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  type ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 
@@ -13,6 +20,10 @@ import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideTranslateService(),
+    provideAppInitializer(() => {
+      inject(DisplayPreferencesService);
+    }),
     provideBrowserGlobalErrorListeners(),
 
     provideRouter(appRoutes),

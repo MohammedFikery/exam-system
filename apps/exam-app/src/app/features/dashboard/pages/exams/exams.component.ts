@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,7 +17,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 
 @Component({
   selector: 'app-exams',
-  imports: [PageHeaderComponent, ListFooterComponent, InfiniteScrollDirective, ExamCardComponent],
+  imports: [TranslatePipe, PageHeaderComponent, ListFooterComponent, InfiniteScrollDirective, ExamCardComponent],
   templateUrl: './exams.component.html',
 })
 export class ExamsComponent {

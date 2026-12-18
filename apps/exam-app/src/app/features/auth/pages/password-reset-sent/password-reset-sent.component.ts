@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -6,7 +7,7 @@ import { IconComponent } from '@shared/ui';
 
 @Component({
   selector: 'app-password-reset-sent',
-  imports: [RouterLink, IconComponent],
+  imports: [TranslatePipe, RouterLink, IconComponent],
   templateUrl: './password-reset-sent.component.html',
 })
 export class PasswordResetSentComponent {

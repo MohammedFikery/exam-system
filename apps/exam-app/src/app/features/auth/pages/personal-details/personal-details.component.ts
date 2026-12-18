@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject } from '@angular/core';
 import { type AbstractControl, FormBuilder, ReactiveFormsModule, type ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -18,7 +19,7 @@ function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-personal-details',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, InputComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, InputComponent],
   templateUrl: './personal-details.component.html',
 })
 export class PersonalDetailsComponent {

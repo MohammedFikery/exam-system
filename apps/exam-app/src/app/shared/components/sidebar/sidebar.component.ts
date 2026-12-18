@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, input } from '@angular/core';
 
 import { BrandLogoComponent } from '@shared/components/brand-logo/brand-logo.component';
@@ -6,7 +7,7 @@ import type { SidebarNavItem } from '@shared/interfaces/sidebar-nav-item.interfa
 
 @Component({
   selector: 'app-sidebar',
-  imports: [BrandLogoComponent, SidebarNavItemComponent],
+  imports: [TranslatePipe, BrandLogoComponent, SidebarNavItemComponent],
   templateUrl: './sidebar.component.html',
   host: {
     class: 'flex h-full min-h-0 flex-col p-6 xl:p-10',

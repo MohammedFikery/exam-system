@@ -1,4 +1,7 @@
 import {
+  LucideSun,
+  LucideMoon,
+  LucideLanguages,
   LucideGraduationCap,
   LucideBookOpen,
   LucideClipboardCheck,
@@ -21,9 +24,15 @@ import {
   LucideChevronDown,
   LucideCircleHelp,
   LucideTimer,
+  LucideCircleAlert,
+  LucideTriangleAlert,
+  LucidePencilLine,
 } from '@lucide/angular';
 
 export const APP_ICONS = {
+  Sun: LucideSun,
+  Moon: LucideMoon,
+  Languages: LucideLanguages,
   GraduationCap: LucideGraduationCap,
   BookOpen: LucideBookOpen,
   ClipboardCheck: LucideClipboardCheck,
@@ -46,6 +55,9 @@ export const APP_ICONS = {
   ChevronDown: LucideChevronDown,
   CircleHelp: LucideCircleHelp,
   Timer: LucideTimer,
+  CircleAlert: LucideCircleAlert,
+  TriangleAlert: LucideTriangleAlert,
+  PencilLine: LucidePencilLine,
 } as const;
 
 export type AppIconName = keyof typeof APP_ICONS;

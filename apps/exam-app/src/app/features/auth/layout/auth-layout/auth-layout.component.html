@@ -1,18 +1,18 @@
 <div class="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
   <aside
-    class="bg-auth-gradient relative hidden min-h-dvh min-w-0 flex-col overflow-hidden px-10 pt-12 pb-16 lg:flex xl:pr-10 xl:pt-31.25 xl:pl-[clamp(80px,9.1vw,131px)]"
+    class="bg-auth-gradient relative hidden min-h-dvh min-w-0 flex-col overflow-hidden px-10 pt-12 pb-16 lg:flex xl:pe-10 xl:pt-31.25 xl:ps-[clamp(80px,9.1vw,131px)]"
   >
     <div class="text-primary flex items-center gap-3">
       <span class="bg-primary flex size-6 items-center justify-center rounded-sm text-white">
         <app-icon name="GraduationCap" [size]="17" />
       </span>
 
-      <span class="font-mono text-[20px] font-bold tracking-tight"> Exam App </span>
+      <span class="font-mono text-[20px] font-bold tracking-tight"> {{ 'brand' | translate }} </span>
     </div>
 
     <div class="mt-20 xl:mt-36.25">
       <h1 class="text-text-primary max-w-117.5 text-[30px] leading-[1.22] font-bold tracking-[-0.7px] xl:text-[32px]">
-        Empower your learning journey with our smart exam platform.
+        {{ 'intro' | translate }}
       </h1>
 
       <div class="mt-15 flex flex-col gap-8.75">
@@ -22,10 +22,10 @@
           </span>
 
           <div class="min-w-0">
-            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">Tailored Diplomas</h2>
+            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">{{ 'tracks' | translate }}</h2>
 
             <p class="text-text-secondary mt-2.25 max-w-91.25 font-mono text-[16px] leading-5.25">
-              Choose from specialized tracks like Frontend, Backend, and Mobile Development.
+              {{ 'trackInfo' | translate }}
             </p>
           </div>
         </div>
@@ -36,10 +36,10 @@
           </span>
 
           <div class="min-w-0">
-            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">Focused Exams</h2>
+            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">{{ 'focused' | translate }}</h2>
 
             <p class="text-text-secondary mt-2.25 max-w-91.25 font-mono text-[16px] leading-5.25">
-              Access topic-specific tests including HTML, CSS, JavaScript, and more.
+              {{ 'focusedInfo' | translate }}
             </p>
           </div>
         </div>
@@ -49,10 +49,10 @@
           </span>
 
           <div class="min-w-0">
-            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">Smart Multi-Step Forms</h2>
+            <h2 class="text-primary font-mono text-[20px] leading-7 font-bold">{{ 'forms' | translate }}</h2>
 
             <p class="text-text-secondary mt-2.25 max-w-91.25 font-mono text-[16px] leading-5.25">
-              Choose from specialized tracks like Frontend, Backend, and Mobile Development.
+              {{ 'trackInfo' | translate }}
             </p>
           </div>
         </div>
@@ -60,7 +60,8 @@
     </div>
   </aside>
 
-  <main class="bg-surface flex min-h-dvh min-w-0 items-center justify-center px-6 py-16 sm:px-10 lg:px-12">
+  <main class="relative bg-surface flex min-h-dvh min-w-0 items-center justify-center px-6 py-16 sm:px-10 lg:px-12">
+    <app-display-controls class="absolute top-3 end-4" />
     <div class="w-full max-w-113.25">
       <router-outlet />
     </div>

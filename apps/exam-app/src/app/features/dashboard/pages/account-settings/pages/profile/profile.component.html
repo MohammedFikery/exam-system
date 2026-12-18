@@ -1,0 +1,136 @@
+@if (isLoading()) {
+  <div class="flex min-h-48 items-center justify-center" role="status" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <span
+        class="border-primary/20 border-t-primary size-6 animate-spin rounded-full border-2"
+        aria-hidden="true"
+      ></span>
+
+      <span class="text-text-secondary text-sm"> {{ 'loadingProfile' | translate }} </span>
+    </div>
+  </div>
+} @else if (!isProfileLoaded()) {
+  <div class="flex min-h-48 flex-col items-center justify-center gap-4">
+    <p class="text-center text-sm text-red-600" role="alert">
+      {{ errorMessage() | translate }}
+    </p>
+
+    <div class="w-full max-w-48">
+      <app-form-button type="button" (click)="loadProfile()"> {{ 'again' | translate }} </app-form-button>
+    </div>
+  </div>
+} @else {
+  <form
+    [formGroup]="form"
+    (ngSubmit)="saveChanges()"
+    [attr.aria-busy]="isBusy()"
+    class="flex flex-col gap-4"
+    novalidate
+  >
+    <!-- Personal information -->
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <app-input
+        inputId="profile-first-name"
+        [label]="'firstName' | translate"
+        formControlName="firstName"
+        autocomplete="given-name"
+        compact
+        [errorMessages]="{
+          required: ('requiredFirst' | translate),
+        }"
+      />
+
+      <app-input
+        inputId="profile-last-name"
+        [label]="'lastName' | translate"
+        formControlName="lastName"
+        autocomplete="family-name"
+        compact
+        [errorMessages]="{
+          required: ('requiredLast' | translate),
+        }"
+      />
+    </div>
+
+    <!-- Username -->
+    <app-input
+      inputId="profile-username"
+      [label]="'username' | translate"
+      formControlName="username"
+      autocomplete="username"
+      compact
+    />
+
+    <!-- Email address -->
+    <app-input
+      inputId="profile-email"
+      [label]="'email' | translate"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      readonly
+      compact
+    >
+      <button
+        input-label-end
+        type="button"
+        class="text-primary inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="isBusy()"
+        (click)="changeEmail()"
+      >
+        <app-icon name="PencilLine" [size]="16" [strokeWidth]="1.5" aria-hidden="true" />
+
+        <span>{{ 'change' | translate }}</span>
+      </button>
+    </app-input>
+
+    <!-- Phone number -->
+    <app-input
+      inputId="profile-phone"
+      [label]="'phone' | translate"
+      type="tel"
+      formControlName="phone"
+      autocomplete="tel-national"
+      inputMode="tel"
+      [maxLength]="10"
+      compact
+      [errorMessages]="{
+        required: ('requiredPhone' | translate),
+        pattern: ('invalidPhone' | translate),
+      }"
+    >
+      <div
+        input-prefix
+        class="border-border-default text-text-primary flex shrink-0 items-center gap-2 border-e px-3 text-sm"
+      >
+        <img src="images/flags/eg.svg" [alt]="'egypt' | translate" class="h-4 w-6 object-cover" />
+
+        <bdi dir="ltr">+20</bdi>
+      </div>
+    </app-input>
+
+    <!-- Operation feedback -->
+    @if (errorMessage(); as error) {
+      <p class="border border-red-200 bg-red-50 p-3 text-sm text-red-600" role="alert">
+        {{ error | translate }}
+      </p>
+    }
+
+    @if (successMessage(); as success) {
+      <p class="border border-green-200 bg-green-50 p-3 text-sm text-green-700" role="status">
+        {{ success | translate }}
+      </p>
+    }
+
+    <!-- Profile actions -->
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <app-form-button type="button" variant="danger" [disabled]="isBusy()" (click)="deleteAccount()">
+        {{ (isDeleting() ? 'deleting' : 'deleteAccount') | translate }}
+      </app-form-button>
+
+      <app-form-button type="submit" [disabled]="isBusy() || form.pristine">
+        {{ (isSaving() ? 'saving' : 'save') | translate }}
+      </app-form-button>
+    </div>
+  </form>
+}

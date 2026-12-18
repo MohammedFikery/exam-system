@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -15,7 +16,7 @@ import { IconComponent, InputComponent, FormButtonComponent, PasswordVisibilityT
 
 @Component({
   selector: 'app-create-password',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
+  imports: [TranslatePipe, ReactiveFormsModule, RouterLink, IconComponent, RegistrationStepsComponent, FormButtonComponent, InputComponent, PasswordVisibilityToggleComponent],
   templateUrl: './create-password.component.html',
 })
 export class CreatePasswordComponent {
@@ -51,7 +52,7 @@ export class CreatePasswordComponent {
     const personalDetails = this.registrationState.personalDetails();
 
     if (!email || !personalDetails) {
-      this.notificationService.warning('Registration information is missing. Please start again.');
+      this.notificationService.warning('missingRegistration');
       void this.router.navigate(['/auth/register']);
       return;
     }
@@ -78,7 +79,7 @@ export class CreatePasswordComponent {
           this.registrationState.clear();
           this.form.reset();
 
-          this.notificationService.success('Your account has been created successfully.');
+          this.notificationService.success('created');
 
           void this.router.navigate(['/auth/login']);
         },

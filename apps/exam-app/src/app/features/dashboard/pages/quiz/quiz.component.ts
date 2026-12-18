@@ -1,3 +1,5 @@
+import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -15,10 +17,11 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 
 @Component({
   selector: 'app-quiz',
-  imports: [PageHeaderComponent, ResultChartComponent],
+  imports: [TranslatePipe, PageHeaderComponent, ResultChartComponent],
   templateUrl: './quiz.component.html',
 })
 export class QuizComponent {
+  private readonly translate = inject(TranslateService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -140,7 +143,7 @@ export class QuizComponent {
     this.deadline = Date.now() + this.remaining() * 1000;
   }
   protected answerText(answer: Readonly<Record<string, unknown>> | null | undefined): string {
-    return typeof answer?.['text'] === 'string' ? answer['text'] : 'Not available';
+    return typeof answer?.['text'] === 'string' ? answer['text'] : this.translate.instant('unavailable');
   }
   protected explore(): void {
     void this.router.navigate(['/dashboard/diplomas', this.diplomaId, 'exams']);

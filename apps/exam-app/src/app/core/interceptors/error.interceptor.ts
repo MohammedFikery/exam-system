@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { HttpErrorResponse, type HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 
@@ -6,12 +7,14 @@ import { catchError, throwError } from 'rxjs';
 import { NotificationService } from '@core/services/share/notification.service';
 
 export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+  const translate = inject(TranslateService);
   const notificationService = inject(NotificationService);
 
   return next(request).pipe(
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
-        notificationService.error(getErrorMessage(error));
+        const message = error.status === 0 ? null : extractMessage(error.error);
+        notificationService.error(message ?? translate.instant(getErrorMessage(error)));
       }
 
       return throwError(() => error);
@@ -21,41 +24,33 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
 
 function getErrorMessage(error: HttpErrorResponse): string {
   if (error.status === 0) {
-    return 'Unable to connect to the server. Please try again.';
-  }
-
-  const response: unknown = error.error;
-
-  const backendMessage = extractMessage(response);
-
-  if (backendMessage) {
-    return backendMessage;
+    return 'offline';
   }
 
   switch (error.status) {
     case 400:
-      return 'Invalid request. Please check your information.';
+      return 'badRequest';
 
     case 401:
-      return 'Unauthorized. Please check your credentials.';
+      return 'unauthorized';
 
     case 403:
-      return 'You do not have permission to perform this action.';
+      return 'forbidden';
 
     case 404:
-      return 'The requested resource was not found.';
+      return 'notFound';
 
     case 409:
-      return 'The requested operation conflicts with existing data.';
+      return 'conflict';
 
     case 422:
-      return 'The submitted information is invalid.';
+      return 'invalid';
 
     case 429:
-      return 'Too many requests. Please try again later.';
+      return 'limit';
 
     default:
-      return error.status >= 500 ? 'A server error occurred. Please try again later.' : 'Something went wrong. Please try again.';
+      return error.status >= 500 ? 'server' : 'unknown';
   }
 }
 

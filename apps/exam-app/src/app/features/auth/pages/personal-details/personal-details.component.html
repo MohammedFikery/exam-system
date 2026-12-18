@@ -1,35 +1,35 @@
 <section class="w-full">
   <app-registration-steps [currentStep]="3" />
 
-  <h1 class="text-text-primary mb-2 text-4xl font-bold tracking-tight">Create Account</h1>
+  <h1 class="text-text-primary mb-2 text-4xl font-bold tracking-tight">{{ 'create' | translate }}</h1>
 
-  <h2 class="text-text-primary mb-8 text-xl font-semibold">Personal Details</h2>
+  <h2 class="text-text-primary mb-8 text-xl font-semibold">{{ 'personal' | translate }}</h2>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div>
         <app-input
           inputId="firstName"
-          label="First Name"
+          [label]="'first' | translate"
           required
           type="text"
           formControlName="firstName"
-          placeholder="First name"
+          [placeholder]="'firstName' | translate"
           autocomplete="given-name"
-          [errorMessages]="{ required: 'First name is required.' }"
+          [errorMessages]="{ required: ('requiredFirst' | translate) }"
         />
       </div>
 
       <div>
         <app-input
           inputId="lastName"
-          label="Last Name"
+          [label]="'last' | translate"
           required
           type="text"
           formControlName="lastName"
-          placeholder="Last name"
+          [placeholder]="'lastName' | translate"
           autocomplete="family-name"
-          [errorMessages]="{ required: 'Last name is required.' }"
+          [errorMessages]="{ required: ('requiredLast' | translate) }"
         />
       </div>
     </div>
@@ -37,20 +37,23 @@
     <div>
       <app-input
         inputId="username"
-        label="Username"
+        [label]="'username' | translate"
         required
         type="text"
         formControlName="username"
-        [errorMessages]="{ required: 'Username is required.' }"
-        placeholder="Enter your username"
+        [errorMessages]="{ required: ('requiredUsername' | translate) }"
+        [placeholder]="'enterUsername' | translate"
         autocomplete="username"
       />
     </div>
 
     <div>
-      <app-input inputId="phone" label="Phone Number" type="tel" formControlName="phone" placeholder="Phone number" autocomplete="tel-national">
-        <span input-label-end class="text-text-muted text-sm font-normal">(Optional)</span>
-        <span input-prefix class="text-text-muted border-border-default border-r px-3">+20</span>
+      <app-input inputId="phone" [label]="'phoneNumber' | translate" type="tel" formControlName="phone" [placeholder]="'enterPhone' | translate" autocomplete="tel-national">
+        <span input-label-end class="text-text-muted text-sm font-normal">{{ 'optional' | translate }}</span>
+        <span input-prefix class="text-text-muted border-border-default flex shrink-0 items-center gap-2 border-e px-3">
+          <img src="images/flags/eg.svg" [alt]="'egypt' | translate" class="h-4 w-6 object-cover" />
+          <bdi dir="ltr">+20</bdi>
+        </span>
       </app-input>
     </div>
 
@@ -58,8 +61,8 @@
       type="submit"
       class="border-primary text-text-primary hover:bg-primary/10 mt-6 flex w-full cursor-pointer items-center justify-center gap-3 border bg-primary/5 px-6 py-4 font-semibold transition-colors"
     >
-      Next
-      <app-icon name="ArrowRight" [size]="20" />
+      {{ 'next' | translate }}
+      <app-icon class="rtl:rotate-180" name="ArrowRight" [size]="20" />
     </button>
   </form>
 
@@ -69,8 +72,8 @@
       [queryParams]="{ email: email() }"
       class="text-primary inline-flex items-center gap-2 text-sm font-semibold hover:underline"
     >
-      <app-icon name="ArrowLeft" [size]="18" />
-      Back
+      <app-icon class="rtl:rotate-180" name="ArrowLeft" [size]="18" />
+      {{ 'back' | translate }}
     </a>
   </div>
 </section>
